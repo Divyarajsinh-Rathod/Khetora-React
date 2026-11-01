@@ -1,0 +1,31 @@
+{
+  "records": [
+    {
+      "id": 1,
+      "farmer": "Ramesh Patel",
+      "crop": "Tomato",
+      "soil": "Medium",
+      "moisture": 58,
+      "date": "2026-10-28",
+      "note": "Leaves look healthy near the north plot."
+    },
+    {
+      "id": 2,
+      "farmer": "Sunita Devi",
+      "crop": "Rice",
+      "soil": "Wet",
+      "moisture": 84,
+      "date": "2026-10-29",
+      "note": "Water level is good, check drainage after rain."
+    },
+    {
+      "id": 3,
+      "farmer": "Mahesh Gowda",
+      "crop": "Wheat",
+      "soil": "Dry",
+      "moisture": 30,
+      "date": "2026-10-30",
+      "note": "Soil is dry, plan watering tomorrow morning."
+    }
+  ]
+}
