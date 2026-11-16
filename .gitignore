@@ -1,0 +1,19 @@
+node_modules/
+dist/
+server/node_modules/
+server/khetora.db
+.DS_Store
+
+# Dependencies and generated files
+node_modules/
+**/node_modules/
+dist/
+
+# Local environment and database
+.env
+*.db
+*.db-shm
+*.db-wal
+
+# macOS files
+.DS_Store

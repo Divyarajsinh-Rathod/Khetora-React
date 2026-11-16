@@ -1,40 +1,147 @@
-# Khetora - React CRUD (Lab Exercise 5 & 6)
+# Khetora – Field Observation Records (React + Express + SQLite)
 
-Smart-farming module "Field Observation Records" built with React (Vite) and JSON Server.
+Khetora is a simple smart-farming field observation application. This version keeps the existing React interface and replaces JSON Server with an Express.js backend and a local SQLite database, following the faculty's SQLite + Node server workflow.
 
-## How to run
-1. Install Node.js 18 or newer (https://nodejs.org)
-2. Open a terminal in this folder and run:
+## Features
 
-       npm install
-       npm start
+- **Create:** Save a field observation with farmer name, crop, soil condition, moisture, date and note.
+- **Read:** Load all saved field observations from SQLite.
+- **Update:** Edit an existing observation.
+- **Delete:** Delete an observation after confirmation.
+- **Search:** Filter observations by farmer, crop or note.
+- Input validation on the server before data is saved.
+- The database and table are created automatically when the backend starts.
 
-3. Open http://localhost:5173 in the browser.
-   (`npm start` runs JSON Server on port 3001 and the React app on port 5173 together.)
+## Technology used
 
-To run them separately, use two terminals: `npm run server` and `npm run dev`.
+- React and Vite – frontend
+- Node.js and Express.js – REST API backend
+- SQLite – local relational database (`server/khetora.db`)
+- `cors` – allows the local React app to call the backend
+- `sqlite3` – connects Node.js to SQLite
 
-## Files
-- db.json                         database (JSON Server), the "records" list
-- src/App.jsx                     main component: state, CRUD handlers, search
-- src/api.js                      fetch calls: GET, POST, PUT, DELETE
-- src/components/RecordForm.jsx   one form for Create and Update (text, number, date, select, radio, textarea)
-- src/components/RecordCard.jsx   reusable card for one record
-- src/components/Field.jsx        reusable label + input wrapper
-- src/components/SearchBar.jsx    bonus search box
-- src/styles.css                  responsive CSS
+## Project structure
 
-## Demo outline (5-7 minutes)
-1. (30s) Problem: farmers need field records in one place. Part 1 was HTML/JS, now it is React.
-2. (1m) Folder structure and the components; show how App passes props.
-3. (1m) useState in App (records, editing, search, message) and useEffect for loading.
-4. (1m) READ: open the page, the cards come from db.json through GET.
-5. (1m) CREATE: fill the form (text, select, radio, number, date), submit, show the new card and db.json.
-6. (1m) UPDATE: click Edit, the same form fills with the record, change a value, press Update.
-7. (30s) DELETE: click Delete, confirm, the card and its db.json entry disappear.
-8. (30s) SEARCH: type "rice", the list filters while typing.
-9. (30s) Resize the browser to show the responsive layout.
+```text
+khetora-react/
+├── src/
+│   ├── components/
+│   │   ├── Field.jsx
+│   │   ├── RecordCard.jsx
+│   │   ├── RecordForm.jsx
+│   │   └── SearchBar.jsx
+│   ├── api.js
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── styles.css
+├── server/
+│   ├── server.js
+│   └── package.json
+├── index.html
+├── package.json
+└── README.md
+```
 
-## Common problems
-- "Cannot reach JSON Server" message: you started only the React app. Use `npm start`.
-- Port already in use: close the other app, or change 3001 in package.json and src/api.js.
+## How to run on macOS, Windows or Linux
+
+You need Node.js and npm installed.
+
+### 1. Install frontend dependencies
+
+Open Terminal in the main `khetora-react` folder:
+
+```bash
+npm install
+```
+
+### 2. Install backend dependencies
+
+Open a second terminal (or run these commands after the first installation):
+
+```bash
+cd server
+npm install
+```
+
+### 3. Start the SQLite backend
+
+From the `server` folder:
+
+```bash
+node server.js
+```
+
+The server creates `khetora.db` and the `field_records` table automatically. On the first run, it inserts the three demonstration field observations from the previous Khetora `db.json` file. It does not insert them again on later runs, and it does not overwrite existing records.
+
+Expected terminal output:
+
+```text
+Connected to SQLite database.
+Sample Khetora field records added.
+Khetora API running on http://localhost:3001
+SQLite database file: .../server/khetora.db
+```
+
+Keep this terminal running.
+
+### 4. Start the React frontend
+
+Open a third terminal in the main `khetora-react` folder:
+
+```bash
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (normally http://localhost:5173).
+
+## API routes
+
+| Operation | Method | Endpoint | Purpose |
+|---|---|---|---|
+| Health check | GET | `/health` | Check the backend |
+| Read | GET | `/records` | Get all field records |
+| Create | POST | `/records` | Add a field record |
+| Update | PUT | `/records/:id` | Edit a field record |
+| Delete | DELETE | `/records/:id` | Delete a field record |
+
+The frontend search filters the records returned by `GET /records`.
+
+## Verify the backend
+
+Open these URLs while the backend is running:
+
+- http://localhost:3001/health
+- http://localhost:3001/records
+
+The first URL should return a health message. The second should return the field records as JSON.
+
+## Verify SQLite data
+
+Install DB Browser for SQLite if you want a graphical view. Open `server/khetora.db`, select the `field_records` table, and open **Browse Data**.
+
+You can also use the `sqlite3` command-line program if it is installed:
+
+```bash
+sqlite3 server/khetora.db
+```
+
+Then run:
+
+```sql
+.tables
+SELECT * FROM field_records;
+.quit
+```
+
+## How CRUD works
+
+1. The React form collects the field observation.
+2. `src/api.js` sends an HTTP request to the Express API.
+3. `server/server.js` validates the values and runs a parameterised SQL query.
+4. SQLite stores the record in `server/khetora.db`.
+5. Express returns the saved or updated record to React.
+6. React refreshes the displayed record list.
+
+## Important note about the faculty example
+
+The faculty demonstration uses a student example with Name and Course fields. This project applies the same React → Express → SQLite architecture and CRUD operations to Khetora's existing farming records, so the existing farmer, crop, soil, moisture, date and field-note interface is retained.

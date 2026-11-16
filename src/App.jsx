@@ -5,16 +5,23 @@ import SearchBar from "./components/SearchBar.jsx";
 import { getRecords, addRecord, updateRecord, deleteRecord } from "./api.js";
 
 function App() {
-  const [records, setRecords] = useState([]); // all records from db.json
-  const [editing, setEditing] = useState(null); // record being edited (null = adding)
+  const [records, setRecords] = useState([]);
+  const [editing, setEditing] = useState(null);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  // READ: load records once when the page opens.
+  // READ: load the saved records from the SQLite database when the page opens.
   useEffect(() => {
     getRecords()
-      .then(setRecords)
-      .catch(() => setMessage("Cannot reach JSON Server. Run: npm start"));
+      .then((data) => {
+        setRecords(data);
+        setMessage("");
+      })
+      .catch((error) => {
+        setMessage(`${error.message} Make sure the Khetora backend is running on port 3001.`);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   // CREATE or UPDATE, depending on whether a record is being edited.
@@ -22,38 +29,40 @@ function App() {
     try {
       if (editing) {
         const updated = await updateRecord(editing.id, data);
-        setRecords(records.map((r) => (r.id === updated.id ? updated : r)));
-        setMessage("Record updated.");
+        setRecords((current) => current.map((record) => (record.id === updated.id ? updated : record)));
+        setMessage("Field record updated successfully.");
         setEditing(null);
       } else {
         const created = await addRecord(data);
-        setRecords([...records, created]);
-        setMessage("Record added.");
+        setRecords((current) => [created, ...current]);
+        setMessage("Field record saved successfully.");
       }
-    } catch {
-      setMessage("Something went wrong. Is JSON Server running?");
+    } catch (error) {
+      setMessage(error.message || "Could not save the field record.");
     }
   }
 
-  // DELETE
+  // DELETE: ask for confirmation before deleting a record from SQLite.
   async function handleDelete(id) {
-    if (!window.confirm("Delete this record?")) return;
+    if (!window.confirm("Delete this field record?")) return;
+
     try {
       await deleteRecord(id);
-      setRecords(records.filter((r) => r.id !== id));
-      setMessage("Record deleted.");
-    } catch {
-      setMessage("Could not delete. Is JSON Server running?");
+      setRecords((current) => current.filter((record) => record.id !== id));
+      setMessage("Field record deleted successfully.");
+      if (editing?.id === id) setEditing(null);
+    } catch (error) {
+      setMessage(error.message || "Could not delete the field record.");
     }
   }
 
-  // Bonus search: filter the records while the user types.
+  // Search locally by farmer, crop or field note.
   const text = search.toLowerCase();
   const visible = records.filter(
-    (r) =>
-      r.farmer.toLowerCase().includes(text) ||
-      r.crop.toLowerCase().includes(text) ||
-      r.note.toLowerCase().includes(text)
+    (record) =>
+      record.farmer.toLowerCase().includes(text) ||
+      record.crop.toLowerCase().includes(text) ||
+      (record.note || "").toLowerCase().includes(text)
   );
 
   return (
@@ -62,12 +71,11 @@ function App() {
         <span className="logo">K</span>
         <div>
           <h1>Khetora</h1>
-          <p>Field observation records</p>
+          <p>Field observation records · Express + SQLite</p>
         </div>
       </header>
 
       <main className="layout">
-        {/* key makes React create a fresh form when we switch between add and edit */}
         <RecordForm
           key={editing ? editing.id : "new"}
           editing={editing}
@@ -77,22 +85,32 @@ function App() {
 
         <section>
           <SearchBar value={search} onChange={setSearch} />
-          {message && <p className="message" aria-live="polite">{message}</p>}
-          <p className="count">Showing {visible.length} of {records.length} records</p>
+          {message && <p className="message" role="status" aria-live="polite">{message}</p>}
+          <p className="count">
+            {loading ? "Loading records from SQLite..." : `Showing ${visible.length} of ${records.length} records`}
+          </p>
 
           <div className="grid">
             {visible.map((record) => (
               <RecordCard
                 key={record.id}
                 record={record}
-                onEdit={(r) => { setEditing(r); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                onEdit={(selectedRecord) => {
+                  setEditing(selectedRecord);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 onDelete={handleDelete}
               />
             ))}
           </div>
-          {visible.length === 0 && <p className="empty">No records found.</p>}
+
+          {!loading && visible.length === 0 && (
+            <p className="empty">{records.length === 0 ? "No field records yet. Add your first observation." : "No matching records found."}</p>
+          )}
         </section>
       </main>
+
+      <footer className="footer">Khetora · Field records are stored in the local SQLite database.</footer>
     </>
   );
 }

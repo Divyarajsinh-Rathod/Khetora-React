@@ -1,30 +1,42 @@
-// All communication with JSON Server (REST API) is kept in this one file.
-const URL = "http://localhost:3001/records";
+// All communication with the Khetora Express + SQLite API is kept here.
+const API_URL = "http://localhost:3001";
 const headers = { "Content-Type": "application/json" };
 
-// READ - GET all records
-export async function getRecords() {
-  const res = await fetch(URL);
-  if (!res.ok) throw new Error("Could not load records");
-  return res.json();
+async function request(path, options = {}) {
+  const response = await fetch(`${API_URL}${path}`, options);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || "The server could not complete the request.");
+  }
+
+  return data;
 }
 
-// CREATE - POST a new record
-export async function addRecord(record) {
-  const res = await fetch(URL, { method: "POST", headers, body: JSON.stringify(record) });
-  if (!res.ok) throw new Error("Could not add record");
-  return res.json();
+// READ - GET all records from SQLite.
+export function getRecords() {
+  return request("/records");
 }
 
-// UPDATE - PUT changes to an existing record
-export async function updateRecord(id, record) {
-  const res = await fetch(`${URL}/${id}`, { method: "PUT", headers, body: JSON.stringify(record) });
-  if (!res.ok) throw new Error("Could not update record");
-  return res.json();
+// CREATE - POST a new field record.
+export function addRecord(record) {
+  return request("/records", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(record),
+  });
 }
 
-// DELETE - remove a record
-export async function deleteRecord(id) {
-  const res = await fetch(`${URL}/${id}`, { method: "DELETE" });
-  if (!res.ok) throw new Error("Could not delete record");
+// UPDATE - PUT changes to an existing field record.
+export function updateRecord(id, record) {
+  return request(`/records/${id}`, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(record),
+  });
+}
+
+// DELETE - remove a field record from SQLite.
+export function deleteRecord(id) {
+  return request(`/records/${id}`, { method: "DELETE" });
 }
