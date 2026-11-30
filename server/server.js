@@ -1,251 +1,311 @@
-// Khetora backend: Express handles API requests and SQLite stores field records.
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import sqlite3 from "sqlite3";
-import path from "path";
-import { fileURLToPath } from "url";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import { spawn, spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { all, databasePath, db, get, initDatabase, run } from "./db.js";
+import weatherRouter from "./routes/weather.js";
+import schemesRouter from "./routes/schemes.js";
+import farmRouter from "./routes/farm.js";
+import aiRouter from "./routes/ai.js";
 
 const app = express();
-const PORT = 3001;
-const currentFolder = path.dirname(fileURLToPath(import.meta.url));
-const databasePath = path.join(currentFolder, "khetora.db");
+const PORT = Number(process.env.PORT || 3001);
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL || "http://127.0.0.1:8001";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(here, "..");
+let mlChild = null;
 
-// Connect to the local SQLite database file.
-const db = new sqlite3.Database(databasePath, (error) => {
-  if (error) {
-    console.error("Could not connect to SQLite:", error.message);
-    process.exit(1);
+function resolvePythonExecutable() {
+  const candidates = [
+    process.env.PYTHON_BIN,
+    path.join(rootDir, "ml", ".venv", "bin", "python"),
+    "/usr/local/bin/python3",
+    "/opt/homebrew/bin/python3",
+    "python3"
+  ].filter(Boolean);
+
+  for (const bin of candidates) {
+    if (bin.startsWith("/") && !fs.existsSync(bin)) continue;
+    const probe = spawnSync(bin, ["-c", "import starlette, uvicorn, sklearn, cv2"], { timeout: 4000 });
+    if (probe.status === 0) return bin;
   }
-  console.log("Connected to SQLite database.");
+  return null;
+}
+
+async function ensureMlService() {
+  if (process.env.DISABLE_AUTO_ML === "1") return;
+  try {
+    const check = await fetch(`${ML_SERVICE_URL}/health`, { signal: AbortSignal.timeout(1500) });
+    if (check.ok) {
+      console.log(`Connected to existing Python ML Engine at ${ML_SERVICE_URL}`);
+      return;
+    }
+  } catch {
+    // Not running yet — spawn automatically below
+  }
+
+  const mlDir = path.join(rootDir, "ml");
+  const mlScript = path.join(mlDir, "app.py");
+  if (!fs.existsSync(mlScript)) return;
+
+  const pythonBin = resolvePythonExecutable();
+  if (!pythonBin) {
+    console.warn("Python ML dependencies not found on PATH; start ml/app.py manually on port 8001.");
+    return;
+  }
+
+  const parsedPort = new URL(ML_SERVICE_URL).port || "8001";
+  mlChild = spawn(pythonBin, [mlScript], {
+    cwd: mlDir,
+    env: { ...process.env, ML_PORT: parsedPort },
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+
+  mlChild.stdout?.on("data", (chunk) => {
+    const line = chunk.toString().trim();
+    if (line) console.log(`[ML] ${line}`);
+  });
+  mlChild.stderr?.on("data", (chunk) => {
+    const line = chunk.toString().trim();
+    if (line) console.log(`[ML] ${line}`);
+  });
+  mlChild.on("exit", (code) => {
+    if (code !== null && code !== 0) {
+      console.warn(`[ML] Python ML process exited with code ${code}`);
+    }
+    mlChild = null;
+  });
+
+  // Wait briefly for ML service readiness
+  for (let i = 0; i < 20; i += 1) {
+    await new Promise((r) => setTimeout(r, 250));
+    try {
+      const ok = await fetch(`${ML_SERVICE_URL}/health`, { signal: AbortSignal.timeout(1000) });
+      if (ok.ok) {
+        console.log(`Khetora ML Engine auto-started on ${ML_SERVICE_URL}`);
+        return;
+      }
+    } catch {
+      // keep waiting
+    }
+  }
+}
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" }
+  })
+);
+app.use(cors({ origin: true }));
+app.use(express.json({ limit: "4mb" }));
+
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 180,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests right now. Please wait a moment and try again." }
 });
+app.use("/api/", apiLimiter);
 
-app.use(cors());
-app.use(express.json());
-
-// Keep the allowed values consistent with the Khetora form.
-const allowedCrops = ["Tomato", "Rice", "Chilli", "Wheat"];
 const allowedSoils = ["Dry", "Medium", "Wet"];
 
-// Check form data before inserting or updating a record.
-function validateRecord(record) {
-  if (!record || typeof record !== "object") {
+function validateRecord(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
     return "Please provide field record details.";
   }
-
-  const farmer = typeof record.farmer === "string" ? record.farmer.trim() : "";
-  const crop = typeof record.crop === "string" ? record.crop : "";
-  const soil = typeof record.soil === "string" ? record.soil : "";
-  const moisture = Number(record.moisture);
-  const date = typeof record.date === "string" ? record.date : "";
-  const note = typeof record.note === "string" ? record.note.trim() : "";
-
+  const farmer = typeof input.farmer === "string" ? input.farmer.trim() : "";
+  const crop = typeof input.crop === "string" ? input.crop.trim() : "";
+  const soil = typeof input.soil === "string" ? input.soil : "";
+  const moisture = Number(input.moisture);
+  const date = typeof input.date === "string" ? input.date : "";
+  const note = typeof input.note === "string" ? input.note.trim() : "";
   if (!farmer) return "Farmer name is required.";
-  if (!allowedCrops.includes(crop)) return "Please select a valid crop.";
-  if (!allowedSoils.includes(soil)) return "Please select a valid soil condition.";
+  if (farmer.length > 80) return "Farmer name must be 80 characters or fewer.";
+  if (!crop) return "Crop name is required.";
+  if (crop.length > 60) return "Crop name must be 60 characters or fewer.";
+  if (!allowedSoils.includes(soil)) return "Soil condition must be Dry, Medium or Wet.";
   if (!Number.isInteger(moisture) || moisture < 0 || moisture > 100) {
     return "Soil moisture must be a whole number between 0 and 100.";
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "Please enter a valid date.";
-
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00`))) {
+    return "Please enter a valid observation date.";
+  }
+  if (note.length > 1000) return "Field note must be 1,000 characters or fewer.";
   return { farmer, crop, soil, moisture, date, note };
 }
 
-// Simple endpoint to check whether the backend is running.
-app.get("/health", (req, res) => {
-  res.json({ status: "ok", database: "SQLite", application: "Khetora" });
+function validId(raw) {
+  const id = Number(raw);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+app.get("/health", (_req, res) => {
+  res.json({ status: "ok", database: "SQLite", application: "Khetora", version: "4.0.0" });
 });
 
-// READ: return all field observation records.
-app.get("/records", (req, res) => {
-  db.all(
-    `SELECT id, farmer, crop, soil, moisture, date, note
-     FROM field_records
-     ORDER BY id DESC`,
-    [],
-    (error, rows) => {
-      if (error) {
-        console.error("Read error:", error.message);
-        return res.status(500).json({ message: "Could not load field records." });
-      }
-      res.json(rows);
+// Exercise-8 endpoint: list records and filter on the server using query parameters.
+async function listRecords(req, res) {
+  try {
+    const conditions = [];
+    const params = [];
+    const category = typeof req.query.category === "string" ? req.query.category.trim() : "";
+    const soil = typeof req.query.soil === "string" ? req.query.soil.trim() : "";
+    const search = typeof req.query.search === "string" ? req.query.search.trim() : "";
+    if (category && category.toLowerCase() !== "all") {
+      conditions.push("LOWER(crop) = LOWER(?)");
+      params.push(category);
     }
-  );
-});
+    if (soil && soil.toLowerCase() !== "all") {
+      conditions.push("LOWER(soil) = LOWER(?)");
+      params.push(soil);
+    }
+    if (search) {
+      conditions.push(
+        "(LOWER(farmer) LIKE LOWER(?) OR LOWER(crop) LIKE LOWER(?) OR LOWER(soil) LIKE LOWER(?) OR LOWER(note) LIKE LOWER(?))"
+      );
+      const term = `%${search}%`;
+      params.push(term, term, term, term);
+    }
+    const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+    const rows = await all(
+      `SELECT id, farmer, crop, soil, moisture, date, note, created_at, updated_at
+       FROM field_records ${where} ORDER BY date DESC, id DESC`,
+      params
+    );
+    res.json(rows);
+  } catch (error) {
+    console.error("List records error:", error.message);
+    res.status(500).json({ message: "Could not load field records." });
+  }
+}
+app.get("/api/items", listRecords);
+app.get("/records", listRecords);
 
-// CREATE: save a new field observation.
-app.post("/records", (req, res) => {
+async function getRecord(req, res) {
+  const id = validId(req.params.id);
+  if (!id) return res.status(400).json({ message: "Invalid record ID." });
+  try {
+    const row = await get("SELECT * FROM field_records WHERE id = ?", [id]);
+    if (!row) return res.status(404).json({ message: "Field record not found." });
+    res.json(row);
+  } catch (error) {
+    console.error("Get record error:", error.message);
+    res.status(500).json({ message: "Could not load this field record." });
+  }
+}
+app.get("/api/items/:id", getRecord);
+
+async function createRecord(req, res) {
   const data = validateRecord(req.body);
-  if (typeof data === "string") {
-    return res.status(400).json({ message: data });
+  if (typeof data === "string") return res.status(400).json({ message: data });
+  try {
+    const result = await run(
+      `INSERT INTO field_records (farmer, crop, soil, moisture, date, note)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [data.farmer, data.crop, data.soil, data.moisture, data.date, data.note]
+    );
+    const created = await get("SELECT * FROM field_records WHERE id = ?", [result.lastID]);
+    res.status(201).json(created);
+  } catch (error) {
+    console.error("Create record error:", error.message);
+    res.status(500).json({ message: "Could not save the field record." });
   }
+}
+app.post("/api/items", createRecord);
+app.post("/records", createRecord);
 
-  const sql = `INSERT INTO field_records (farmer, crop, soil, moisture, date, note)
-               VALUES (?, ?, ?, ?, ?, ?)`;
-
-  db.run(
-    sql,
-    [data.farmer, data.crop, data.soil, data.moisture, data.date, data.note],
-    function (error) {
-      if (error) {
-        console.error("Create error:", error.message);
-        return res.status(500).json({ message: "Could not save the field record." });
-      }
-
-      db.get("SELECT * FROM field_records WHERE id = ?", [this.lastID], (readError, row) => {
-        if (readError) {
-          return res.status(500).json({ message: "Record saved, but could not read it back." });
-        }
-        res.status(201).json(row);
-      });
-    }
-  );
-});
-
-// UPDATE: change an existing field observation.
-app.put("/records/:id", (req, res) => {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id < 1) {
-    return res.status(400).json({ message: "Invalid record ID." });
-  }
-
+async function updateRecord(req, res) {
+  const id = validId(req.params.id);
+  if (!id) return res.status(400).json({ message: "Invalid record ID." });
   const data = validateRecord(req.body);
-  if (typeof data === "string") {
-    return res.status(400).json({ message: data });
+  if (typeof data === "string") return res.status(400).json({ message: data });
+  try {
+    const result = await run(
+      `UPDATE field_records SET farmer = ?, crop = ?, soil = ?, moisture = ?, date = ?, note = ?,
+       updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
+      [data.farmer, data.crop, data.soil, data.moisture, data.date, data.note, id]
+    );
+    if (!result.changes) return res.status(404).json({ message: "Field record not found." });
+    res.json(await get("SELECT * FROM field_records WHERE id = ?", [id]));
+  } catch (error) {
+    console.error("Update record error:", error.message);
+    res.status(500).json({ message: "Could not update the field record." });
   }
+}
+app.put("/api/items/:id", updateRecord);
+app.put("/records/:id", updateRecord);
 
-  const sql = `UPDATE field_records
-               SET farmer = ?, crop = ?, soil = ?, moisture = ?, date = ?, note = ?
-               WHERE id = ?`;
+async function deleteRecord(req, res) {
+  const id = validId(req.params.id);
+  if (!id) return res.status(400).json({ message: "Invalid record ID." });
+  try {
+    const result = await run("DELETE FROM field_records WHERE id = ?", [id]);
+    if (!result.changes) return res.status(404).json({ message: "Field record not found." });
+    res.json({ message: "Field record deleted successfully.", id });
+  } catch (error) {
+    console.error("Delete record error:", error.message);
+    res.status(500).json({ message: "Could not delete the field record." });
+  }
+}
+app.delete("/api/items/:id", deleteRecord);
+app.delete("/records/:id", deleteRecord);
 
-  db.run(
-    sql,
-    [data.farmer, data.crop, data.soil, data.moisture, data.date, data.note, id],
-    function (error) {
-      if (error) {
-        console.error("Update error:", error.message);
-        return res.status(500).json({ message: "Could not update the field record." });
-      }
-      if (this.changes === 0) {
-        return res.status(404).json({ message: "Field record not found." });
-      }
+// Khetora AI Upgraded API Routers
+app.use("/api/weather", weatherRouter);
+app.use("/api/schemes", schemesRouter);
+app.use("/api/ai", aiRouter);
+app.use("/api", farmRouter);
 
-      db.get("SELECT * FROM field_records WHERE id = ?", [id], (readError, row) => {
-        if (readError) {
-          return res.status(500).json({ message: "Record updated, but could not read it back." });
-        }
-        res.json(row);
-      });
-    }
-  );
+// Clean JSON 404 handler for unknown API routes
+app.use((req, res) => {
+  res.status(404).json({ message: `Endpoint not found: ${req.method} ${req.originalUrl}` });
 });
 
-// DELETE: remove one field observation by its ID.
-app.delete("/records/:id", (req, res) => {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id < 1) {
-    return res.status(400).json({ message: "Invalid record ID." });
+app.use((error, _req, res, _next) => {
+  if (error?.code === "LIMIT_FILE_SIZE") {
+    return res.status(400).json({ message: "Image file is too large. Maximum allowed size is 8 MB." });
   }
+  console.error("Unexpected API error:", error?.message || error);
+  res.status(500).json({ message: "An unexpected server error occurred." });
+});
 
-  db.run("DELETE FROM field_records WHERE id = ?", [id], function (error) {
-    if (error) {
-      console.error("Delete error:", error.message);
-      return res.status(500).json({ message: "Could not delete the field record." });
-    }
-    if (this.changes === 0) {
-      return res.status(404).json({ message: "Field record not found." });
-    }
-    res.json({ message: "Field record deleted successfully." });
+async function start() {
+  await initDatabase();
+  await ensureMlService();
+  const server = app.listen(PORT, () => {
+    console.log(`Khetora AI API v4.0.0 running on http://localhost:${PORT}`);
+    console.log(`Health check: http://localhost:${PORT}/health`);
+    console.log(`SQLite database: ${databasePath}`);
   });
-});
-
-// Create the table before accepting requests.
-const createTableSql = `
-  CREATE TABLE IF NOT EXISTS field_records (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    farmer TEXT NOT NULL,
-    crop TEXT NOT NULL,
-    soil TEXT NOT NULL,
-    moisture INTEGER NOT NULL CHECK (moisture >= 0 AND moisture <= 100),
-    date TEXT NOT NULL,
-    note TEXT DEFAULT ''
-  )
-`;
-
-// Keep the three sample records from the original Khetora JSON Server project.
-const sampleRecords = [
-  {
-    farmer: "Ramesh Patel",
-    crop: "Tomato",
-    soil: "Medium",
-    moisture: 58,
-    date: "2026-10-28",
-    note: "Leaves look healthy near the north plot.",
-  },
-  {
-    farmer: "Sunita Devi",
-    crop: "Rice",
-    soil: "Wet",
-    moisture: 84,
-    date: "2026-10-29",
-    note: "Water level is good, check drainage after rain.",
-  },
-  {
-    farmer: "Mahesh Gowda",
-    crop: "Wheat",
-    soil: "Dry",
-    moisture: 30,
-    date: "2026-10-30",
-    note: "Soil is dry, plan watering tomorrow morning.",
-  },
-];
-
-function startServer() {
-  app.listen(PORT, () => {
-    console.log(`Khetora API running on http://localhost:${PORT}`);
-    console.log(`SQLite database file: ${databasePath}`);
+  server.on("error", (err) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(
+        `Port ${PORT} is already in use by another process (possibly an older Khetora backend). Stop it first or set PORT=3002.`
+      );
+      process.exit(1);
+    }
+    throw err;
   });
 }
 
-db.run(createTableSql, (tableError) => {
-  if (tableError) {
-    console.error("Could not create field_records table:", tableError.message);
-    process.exit(1);
-  }
-
-  // Seed sample data only when the table is empty. Existing records are not overwritten.
-  db.get("SELECT COUNT(*) AS total FROM field_records", [], (countError, row) => {
-    if (countError) {
-      console.error("Could not check existing records:", countError.message);
-      process.exit(1);
-    }
-
-    if (row.total > 0) {
-      console.log("Existing field records found. Sample data was not added again.");
-      return startServer();
-    }
-
-    const insertSql = `INSERT INTO field_records (farmer, crop, soil, moisture, date, note)
-                       VALUES (?, ?, ?, ?, ?, ?)`;
-    const statement = db.prepare(insertSql);
-
-    sampleRecords.forEach((record) => {
-      statement.run([
-        record.farmer,
-        record.crop,
-        record.soil,
-        record.moisture,
-        record.date,
-        record.note,
-      ]);
-    });
-
-    statement.finalize((seedError) => {
-      if (seedError) {
-        console.error("Could not add sample records:", seedError.message);
-        process.exit(1);
-      }
-      console.log("Sample Khetora field records added.");
-      startServer();
-    });
-  });
+start().catch((error) => {
+  console.error("Could not start Khetora API:", error.message);
+  process.exit(1);
 });
+
+function shutdown() {
+  if (mlChild) {
+    mlChild.kill("SIGTERM");
+    mlChild = null;
+  }
+  db.close(() => process.exit(0));
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);

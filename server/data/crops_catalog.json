@@ -1,0 +1,1905 @@
+[
+  {
+    "id": "rice",
+    "name": "Rice",
+    "category": "cereals_pulses",
+    "botanicalName": "Oryza sativa",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "110-140",
+    "suitableSoils": [
+      "Clay",
+      "Alluvial",
+      "Loamy"
+    ],
+    "optimalTempC": "20-35",
+    "waterNeed": "High (600-1200 mm; AWD saves water)",
+    "phRange": "5.5-7.0",
+    "kcByStage": {
+      "initial": 1.05,
+      "development": 1.15,
+      "mid": 1.2,
+      "late": 0.9
+    },
+    "fertiliserGuidance": "Apply basal P and K based on Soil Health Card; split Nitrogen (Urea) across transplanting, active tillering, and panicle initiation. Incorporate green manure or FYM.",
+    "commonDiseases": [
+      "Rice Blast",
+      "Bacterial Leaf Blight",
+      "Sheath Blight",
+      "Brown Spot"
+    ],
+    "commonPests": [
+      "Brown Planthopper",
+      "Yellow Stem Borer",
+      "Leaf Folder"
+    ],
+    "harvestIndicators": "80-85% of grains on panicles turn straw-golden and feel hard when pressed.",
+    "source": {
+      "name": "ICAR-NRRI / Farmer's Portal",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "category": "cereals_pulses",
+    "botanicalName": "Triticum aestivum",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "115-145",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Clay"
+    ],
+    "optimalTempC": "12-25",
+    "waterNeed": "Moderate (4-6 critical irrigations incl. CRI 21 DAS)",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.8,
+      "mid": 1.15,
+      "late": 0.4
+    },
+    "fertiliserGuidance": "Crown Root Initiation (20-25 DAS) is most critical for first top-dress Nitrogen and irrigation. Use Soil Health Card zinc/sulphur recommendations where deficient.",
+    "commonDiseases": [
+      "Yellow Rust",
+      "Brown Rust",
+      "Karnal Bunt",
+      "Loose Smut"
+    ],
+    "commonPests": [
+      "Aphids",
+      "Termites"
+    ],
+    "harvestIndicators": "Stalks turn golden yellow and grain moisture drops near 18-20% (hard dough/ripe stage).",
+    "source": {
+      "name": "ICAR-IIWBR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "maize",
+    "name": "Maize",
+    "category": "cereals_pulses",
+    "botanicalName": "Zea mays",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "95-115",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "18-32",
+    "waterNeed": "Moderate; sensitive to waterlogging & tasseling drought",
+    "phRange": "5.8-7.2",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.8,
+      "mid": 1.2,
+      "late": 0.6
+    },
+    "fertiliserGuidance": "Ensure good drainage at sowing; split Nitrogen at knee-high and tasseling stages based on Soil Health Card.",
+    "commonDiseases": [
+      "Turcicum Leaf Blight",
+      "Maydis Leaf Blight",
+      "Downy Mildew"
+    ],
+    "commonPests": [
+      "Fall Armyworm",
+      "Stem Borer"
+    ],
+    "harvestIndicators": "Cob husks turn dry and pale brown; kernels show black layer at base.",
+    "source": {
+      "name": "ICAR-IIMR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "bajra",
+    "name": "Bajra (Pearl Millet)",
+    "category": "cereals_pulses",
+    "botanicalName": "Pennisetum glaucum",
+    "seasons": [
+      "Kharif",
+      "Summer"
+    ],
+    "durationDays": "75-95",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "25-36",
+    "waterNeed": "Low (drought tolerant; critical at flowering)",
+    "phRange": "6.0-8.0",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.45
+    },
+    "fertiliserGuidance": "Combine 5-8 t/ha FYM with balanced N:P as per dryland/irrigated Soil Health Card guidelines.",
+    "commonDiseases": [
+      "Downy Mildew",
+      "Ergot",
+      "Smut"
+    ],
+    "commonPests": [
+      "Shoot Fly",
+      "White Grub"
+    ],
+    "harvestIndicators": "Earheads dry and grains turn hard pearl-grey.",
+    "source": {
+      "name": "ICAR-AICRP Pearl Millet",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "jowar",
+    "name": "Jowar (Sorghum)",
+    "category": "cereals_pulses",
+    "botanicalName": "Sorghum bicolor",
+    "seasons": [
+      "Kharif",
+      "Rabi"
+    ],
+    "durationDays": "100-125",
+    "suitableSoils": [
+      "Black Cotton",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "22-35",
+    "waterNeed": "Low to Moderate",
+    "phRange": "6.0-8.0",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1.05,
+      "late": 0.55
+    },
+    "fertiliserGuidance": "Apply FYM before sowing; split Nitrogen into basal and 30-35 DAS.",
+    "commonDiseases": [
+      "Grain Mold",
+      "Anthracnose",
+      "Charcoal Rot"
+    ],
+    "commonPests": [
+      "Shoot Fly",
+      "Stem Borer",
+      "Earhead Bug"
+    ],
+    "harvestIndicators": "Grains harden at physiological maturity with lower leaves yellowing.",
+    "source": {
+      "name": "ICAR-IIMR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "ragi",
+    "name": "Ragi (Finger Millet)",
+    "category": "cereals_pulses",
+    "botanicalName": "Eleusine coracana",
+    "seasons": [
+      "Kharif",
+      "Rabi"
+    ],
+    "durationDays": "100-120",
+    "suitableSoils": [
+      "Red Laterite",
+      "Loamy",
+      "Sandy"
+    ],
+    "optimalTempC": "20-32",
+    "waterNeed": "Low to Moderate",
+    "phRange": "5.5-7.5",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.5
+    },
+    "fertiliserGuidance": "Responds well to organic manure (FYM/compost) plus soil-test NPK.",
+    "commonDiseases": [
+      "Finger Blast",
+      "Leaf Blast"
+    ],
+    "commonPests": [
+      "Pink Stem Borer",
+      "Aphids"
+    ],
+    "harvestIndicators": "Earhead fingers turn brownish and grains separate easily.",
+    "source": {
+      "name": "ICAR-AICRP Small Millets",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "chickpea",
+    "name": "Chickpea (Chana)",
+    "category": "cereals_pulses",
+    "botanicalName": "Cicer arietinum",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "105-125",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Alluvial"
+    ],
+    "optimalTempC": "15-28",
+    "waterNeed": "Low (avoid excess irrigation; 1-2 light irrigations at branching/pod fill)",
+    "phRange": "6.0-8.0",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.35
+    },
+    "fertiliserGuidance": "Use Rhizobium + PSB seed inoculation; modest starter N and soil-test Phosphorus + Sulphur.",
+    "commonDiseases": [
+      "Fusarium Wilt",
+      "Ascochyta Blight",
+      "Dry Root Rot"
+    ],
+    "commonPests": [
+      "Pod Borer (Helicoverpa)",
+      "Cutworm"
+    ],
+    "harvestIndicators": "Leaves turn reddish-brown and pods become straw-coloured and dry.",
+    "source": {
+      "name": "ICAR-IIPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "pigeon-pea",
+    "name": "Pigeon Pea (Tur/Arhar)",
+    "category": "cereals_pulses",
+    "botanicalName": "Cajanus cajan",
+    "seasons": [
+      "Kharif"
+    ],
+    "durationDays": "140-180",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Red Laterite"
+    ],
+    "optimalTempC": "20-35",
+    "waterNeed": "Low to Moderate; zero tolerance for standing water",
+    "phRange": "6.0-7.8",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1.05,
+      "late": 0.5
+    },
+    "fertiliserGuidance": "Ridge-furrow sowing helps drainage; inoculate seed with Rhizobium and apply starter P & S.",
+    "commonDiseases": [
+      "Fusarium Wilt",
+      "Sterility Mosaic Virus",
+      "Phytophthora Blight"
+    ],
+    "commonPests": [
+      "Pod Borer",
+      "Pod Fly",
+      "Plume Moth"
+    ],
+    "harvestIndicators": "75-80% pods turn brown and rattle when shaken.",
+    "source": {
+      "name": "ICAR-IIPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "moong",
+    "name": "Green Gram (Moong)",
+    "category": "cereals_pulses",
+    "botanicalName": "Vigna radiata",
+    "seasons": [
+      "Kharif",
+      "Summer"
+    ],
+    "durationDays": "60-75",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Sandy"
+    ],
+    "optimalTempC": "25-35",
+    "waterNeed": "Low to Moderate",
+    "phRange": "6.2-7.5",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.4
+    },
+    "fertiliserGuidance": "Seed treatment with Rhizobium + PSB reduces chemical Nitrogen demand.",
+    "commonDiseases": [
+      "Yellow Mosaic Virus",
+      "Powdery Mildew",
+      "Cercospora Leaf Spot"
+    ],
+    "commonPests": [
+      "Whitefly",
+      "Thrips",
+      "Pod Borer"
+    ],
+    "harvestIndicators": "80% pods turn black/brown; pick in 2-3 stages or harvest when dry.",
+    "source": {
+      "name": "ICAR-IIPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "urad",
+    "name": "Black Gram (Urad)",
+    "category": "cereals_pulses",
+    "botanicalName": "Vigna mungo",
+    "seasons": [
+      "Kharif",
+      "Summer"
+    ],
+    "durationDays": "70-90",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Alluvial"
+    ],
+    "optimalTempC": "24-35",
+    "waterNeed": "Low to Moderate",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.4
+    },
+    "fertiliserGuidance": "Use biofertiliser inoculation and phosphorus + sulphur per Soil Health Card.",
+    "commonDiseases": [
+      "Yellow Mosaic Virus",
+      "Powdery Mildew",
+      "Leaf Crinkle"
+    ],
+    "commonPests": [
+      "Whitefly",
+      "Bihar Hairy Caterpillar",
+      "Pod Borer"
+    ],
+    "harvestIndicators": "Pods turn black and seeds harden.",
+    "source": {
+      "name": "ICAR-IIPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "groundnut",
+    "name": "Groundnut",
+    "category": "oilseeds_cash",
+    "botanicalName": "Arachis hypogaea",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "100-125",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "24-34",
+    "waterNeed": "Moderate; critical at pegging & pod formation",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.75,
+      "mid": 1.05,
+      "late": 0.6
+    },
+    "fertiliserGuidance": "Calcium and Sulphur (Gypsum application at flowering/pegging) are crucial for filled pods.",
+    "commonDiseases": [
+      "Tikka Leaf Spot",
+      "Collar Rot",
+      "Rust"
+    ],
+    "commonPests": [
+      "Leaf Miner",
+      "White Grub",
+      "Aphids",
+      "Thrips"
+    ],
+    "harvestIndicators": "Older leaves yellow; inner shell develops dark tannin markings.",
+    "source": {
+      "name": "ICAR-DGR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "soybean",
+    "name": "Soybean",
+    "category": "oilseeds_cash",
+    "botanicalName": "Glycine max",
+    "seasons": [
+      "Kharif"
+    ],
+    "durationDays": "95-115",
+    "suitableSoils": [
+      "Black Cotton",
+      "Loamy"
+    ],
+    "optimalTempC": "22-32",
+    "waterNeed": "Moderate; critical at flowering & pod fill",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.8,
+      "mid": 1.15,
+      "late": 0.5
+    },
+    "fertiliserGuidance": "Bradyrhizobium japonicum seed treatment + balanced P and S based on Soil Health Card.",
+    "commonDiseases": [
+      "Soybean Rust",
+      "Yellow Mosaic",
+      "Charcoal Rot"
+    ],
+    "commonPests": [
+      "Girdle Beetle",
+      "Spodoptera",
+      "Semilooper"
+    ],
+    "harvestIndicators": "Leaves yellow and drop; pods turn brown/tan with loose seeds.",
+    "source": {
+      "name": "ICAR-IISR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "mustard",
+    "name": "Mustard",
+    "category": "oilseeds_cash",
+    "botanicalName": "Brassica juncea",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "110-140",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Sandy"
+    ],
+    "optimalTempC": "12-25",
+    "waterNeed": "Low to Moderate (branching & siliqua fill stages)",
+    "phRange": "6.0-7.8",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.75,
+      "mid": 1.1,
+      "late": 0.45
+    },
+    "fertiliserGuidance": "Sulphur (with NPK) improves oil percentage; follow Soil Health Card dosages.",
+    "commonDiseases": [
+      "Alternaria Blight",
+      "White Rust",
+      "Sclerotinia Stem Rot"
+    ],
+    "commonPests": [
+      "Mustard Aphid",
+      "Painted Bug",
+      "Sawfly"
+    ],
+    "harvestIndicators": "75-80% pods turn golden-yellow before shattering starts.",
+    "source": {
+      "name": "ICAR-DRMR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton",
+    "category": "oilseeds_cash",
+    "botanicalName": "Gossypium hirsutum",
+    "seasons": [
+      "Kharif"
+    ],
+    "durationDays": "150-180",
+    "suitableSoils": [
+      "Black Cotton",
+      "Alluvial",
+      "Loamy"
+    ],
+    "optimalTempC": "22-36",
+    "waterNeed": "Moderate (critical at squaring, flowering & boll development)",
+    "phRange": "6.0-8.2",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.8,
+      "mid": 1.15,
+      "late": 0.65
+    },
+    "fertiliserGuidance": "Avoid excessive vegetative Nitrogen that attracts sucking pests; ensure Potash & Magnesium availability.",
+    "commonDiseases": [
+      "Bacterial Blight",
+      "Alternaria Leaf Spot",
+      "Parawilt"
+    ],
+    "commonPests": [
+      "Pink Bollworm",
+      "Whitefly",
+      "Jassids",
+      "Thrips"
+    ],
+    "harvestIndicators": "Bolls open fully and cotton lint dries in clean sunny weather.",
+    "source": {
+      "name": "ICAR-CICR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "sugarcane",
+    "name": "Sugarcane",
+    "category": "oilseeds_cash",
+    "botanicalName": "Saccharum officinarum",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "300-365",
+    "suitableSoils": [
+      "Alluvial",
+      "Loamy",
+      "Black Cotton"
+    ],
+    "optimalTempC": "22-36",
+    "waterNeed": "High (drip fertigation saves substantial water)",
+    "phRange": "6.0-7.8",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.85,
+      "mid": 1.25,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Use trash mulching + organic compost + split Nitrogen within first 120 days; avoid late N.",
+    "commonDiseases": [
+      "Red Rot",
+      "Smut",
+      "Wilt",
+      "Pokkah Boeng"
+    ],
+    "commonPests": [
+      "Early Shoot Borer",
+      "Top Borer",
+      "Woolly Aphid"
+    ],
+    "harvestIndicators": "Cane reaches maturity Brix (18-20°+), leaves yellow and dry.",
+    "source": {
+      "name": "ICAR-SBI / IISR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "category": "vegetables",
+    "botanicalName": "Solanum lycopersicum",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "75-105",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "18-29",
+    "waterNeed": "Moderate & uniform (irregular watering triggers blossom-end rot)",
+    "phRange": "6.0-7.0",
+    "kcByStage": {
+      "initial": 0.6,
+      "development": 0.85,
+      "mid": 1.15,
+      "late": 0.8
+    },
+    "fertiliserGuidance": "Incorporate well-decomposed FYM + Trichoderma; provide balanced NPK and Calcium/Boron per Soil Health Card.",
+    "commonDiseases": [
+      "Early Blight",
+      "Late Blight",
+      "Tomato Leaf Curl Virus",
+      "Bacterial Wilt",
+      "Septoria Leaf Spot"
+    ],
+    "commonPests": [
+      "Fruit Borer",
+      "Whitefly",
+      "Tuta absoluta (Pinworm)",
+      "Thrips"
+    ],
+    "harvestIndicators": "Breaker to mature red stage depending on local vs distant market.",
+    "source": {
+      "name": "ICAR-IIHR / IIVR",
+      "url": "https://www.iihr.res.in"
+    }
+  },
+  {
+    "id": "chilli",
+    "name": "Chilli",
+    "category": "vegetables",
+    "botanicalName": "Capsicum annuum",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "90-130",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Alluvial"
+    ],
+    "optimalTempC": "20-32",
+    "waterNeed": "Moderate; avoid waterlogging at root zone",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.6,
+      "development": 0.85,
+      "mid": 1.05,
+      "late": 0.85
+    },
+    "fertiliserGuidance": "Use FYM + neem cake + split NPK; avoid over-dosing Nitrogen during heavy rain.",
+    "commonDiseases": [
+      "Anthracnose (Die-back/Fruit Rot)",
+      "Powdery Mildew",
+      "Chilli Leaf Curl Complex",
+      "Damping Off"
+    ],
+    "commonPests": [
+      "Thrips",
+      "Yellow Mites",
+      "Aphids",
+      "Fruit Borer"
+    ],
+    "harvestIndicators": "Firm glossy green fruits for fresh market or bright red dried pods.",
+    "source": {
+      "name": "ICAR-IIVR / TNAU Agritech",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "brinjal",
+    "name": "Brinjal (Eggplant)",
+    "category": "vegetables",
+    "botanicalName": "Solanum melongena",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "90-120",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "20-32",
+    "waterNeed": "Moderate",
+    "phRange": "5.8-7.0",
+    "kcByStage": {
+      "initial": 0.6,
+      "development": 0.85,
+      "mid": 1.05,
+      "late": 0.85
+    },
+    "fertiliserGuidance": "Apply FYM before transplanting and split N + K during vegetative and fruiting phases.",
+    "commonDiseases": [
+      "Bacterial Wilt",
+      "Phomopsis Blight",
+      "Little Leaf (Phytoplasma)"
+    ],
+    "commonPests": [
+      "Shoot and Fruit Borer",
+      "Jassids",
+      "Epilachna Beetle"
+    ],
+    "harvestIndicators": "Fruits reach tender full-size glossy colour before seeds harden.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "category": "vegetables",
+    "botanicalName": "Solanum tuberosum",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "85-115",
+    "suitableSoils": [
+      "Loamy",
+      "Sandy",
+      "Alluvial"
+    ],
+    "optimalTempC": "14-24",
+    "waterNeed": "Moderate; critical at stolonisation & tuber bulking",
+    "phRange": "5.5-6.8",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.8,
+      "mid": 1.15,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Earthing up at 25-30 days with balanced N, P, K (especially Potash for tuber quality).",
+    "commonDiseases": [
+      "Late Blight",
+      "Early Blight",
+      "Black Scurf"
+    ],
+    "commonPests": [
+      "Aphids",
+      "Potato Tuber Moth",
+      "White Grub"
+    ],
+    "harvestIndicators": "Haulms yellow/dry naturally; cut haulms 10-12 days before digging to cure skin.",
+    "source": {
+      "name": "ICAR-CPRI",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "category": "vegetables",
+    "botanicalName": "Allium cepa",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Late Kharif"
+    ],
+    "durationDays": "100-130",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Black Cotton"
+    ],
+    "optimalTempC": "15-28",
+    "waterNeed": "Frequent light irrigations (shallow roots); stop 12-15 days before harvest",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 1.05,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Include Sulphur along with Soil Health Card N:P:K and well-rotted FYM.",
+    "commonDiseases": [
+      "Purple Blotch",
+      "Stemphylium Blight",
+      "Basal Rot"
+    ],
+    "commonPests": [
+      "Onion Thrips"
+    ],
+    "harvestIndicators": "50-75% of plant necks soften and fall over (neck fall).",
+    "source": {
+      "name": "ICAR-DOGR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "okra",
+    "name": "Okra (Bhindi)",
+    "category": "vegetables",
+    "botanicalName": "Abelmoschus esculentus",
+    "seasons": [
+      "Kharif",
+      "Summer"
+    ],
+    "durationDays": "55-80",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Sandy"
+    ],
+    "optimalTempC": "22-35",
+    "waterNeed": "Moderate every 5-7 days in summer",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 1,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Apply FYM + NPK per soil test; split N at 30 days after sowing.",
+    "commonDiseases": [
+      "Yellow Vein Mosaic Virus (YVMV)",
+      "Powdery Mildew"
+    ],
+    "commonPests": [
+      "Shoot & Fruit Borer",
+      "Whitefly",
+      "Jassids"
+    ],
+    "harvestIndicators": "Pick tender green pods 6-8 cm long every 2-3 days.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "category": "vegetables",
+    "botanicalName": "Brassica oleracea var. botrytis",
+    "seasons": [
+      "Rabi",
+      "Late Kharif"
+    ],
+    "durationDays": "85-115",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "14-24",
+    "waterNeed": "Moderate & steady",
+    "phRange": "6.0-7.0",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 1.05,
+      "late": 0.85
+    },
+    "fertiliserGuidance": "Boron and Molybdenum micronutrients prevent hollow stem / whiptail when deficient.",
+    "commonDiseases": [
+      "Black Rot",
+      "Downy Mildew",
+      "Alternaria Leaf Spot"
+    ],
+    "commonPests": [
+      "Diamondback Moth",
+      "Cabbage Aphid"
+    ],
+    "harvestIndicators": "Compact bright-white curd before florets loosen.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "category": "vegetables",
+    "botanicalName": "Brassica oleracea var. capitata",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "80-110",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Clay"
+    ],
+    "optimalTempC": "14-23",
+    "waterNeed": "Moderate",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 1.05,
+      "late": 0.85
+    },
+    "fertiliserGuidance": "Basal FYM + split Nitrogen during head initiation.",
+    "commonDiseases": [
+      "Black Rot",
+      "Clubroot",
+      "Damping Off"
+    ],
+    "commonPests": [
+      "Diamondback Moth",
+      "Head Borer",
+      "Aphids"
+    ],
+    "harvestIndicators": "Heads feel firm and compact when pressed gently.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "bottle-gourd",
+    "name": "Bottle Gourd",
+    "category": "vegetables",
+    "botanicalName": "Lagenaria siceraria",
+    "seasons": [
+      "Summer",
+      "Kharif"
+    ],
+    "durationDays": "65-95",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Sandy"
+    ],
+    "optimalTempC": "22-34",
+    "waterNeed": "Moderate",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.8,
+      "mid": 1,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Apply pit FYM/vermicompost and top-dress NPK when vines start running.",
+    "commonDiseases": [
+      "Powdery Mildew",
+      "Downy Mildew",
+      "Mosaic Virus"
+    ],
+    "commonPests": [
+      "Fruit Fly",
+      "Red Pumpkin Beetle"
+    ],
+    "harvestIndicators": "Tender pale-green fruits with soft skin before seeds toughen.",
+    "source": {
+      "name": "ICAR-IARI",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "bitter-gourd",
+    "name": "Bitter Gourd",
+    "category": "vegetables",
+    "botanicalName": "Momordica charantia",
+    "seasons": [
+      "Summer",
+      "Kharif"
+    ],
+    "durationDays": "60-90",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "24-34",
+    "waterNeed": "Moderate",
+    "phRange": "6.0-7.0",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.8,
+      "mid": 1,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Trellis training improves airflow and cuts foliar fungal diseases; balanced pit nutrition.",
+    "commonDiseases": [
+      "Downy Mildew",
+      "Powdery Mildew",
+      "Mosaic"
+    ],
+    "commonPests": [
+      "Melon Fruit Fly",
+      "Aphids"
+    ],
+    "harvestIndicators": "Young tender green fruits before tubercles flatten or turn yellow.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "category": "vegetables",
+    "botanicalName": "Cucumis sativus",
+    "seasons": [
+      "Summer",
+      "Kharif"
+    ],
+    "durationDays": "50-70",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "20-32",
+    "waterNeed": "Moderate to Frequent",
+    "phRange": "6.0-7.0",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 1,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Drip fertigation or pit compost with balanced K during fruiting.",
+    "commonDiseases": [
+      "Downy Mildew",
+      "Powdery Mildew",
+      "Angular Leaf Spot"
+    ],
+    "commonPests": [
+      "Fruit Fly",
+      "Red Pumpkin Beetle",
+      "Thrips"
+    ],
+    "harvestIndicators": "Crisp uniform green fruits before seeds mature.",
+    "source": {
+      "name": "ICAR-IARI",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach / Palak",
+    "category": "vegetables",
+    "botanicalName": "Beta vulgaris var. bengalensis",
+    "seasons": [
+      "Rabi",
+      "Whole Year"
+    ],
+    "durationDays": "35-55",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "14-26",
+    "waterNeed": "Frequent light watering",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.65,
+      "development": 0.85,
+      "mid": 1,
+      "late": 0.9
+    },
+    "fertiliserGuidance": "Rich organic compost + mild split Nitrogen after each leaf cutting.",
+    "commonDiseases": [
+      "Cercospora Leaf Spot",
+      "Downy Mildew"
+    ],
+    "commonPests": [
+      "Leaf Miner",
+      "Aphids"
+    ],
+    "harvestIndicators": "Tender dark green leaves 25-30 days after sowing; multiple cuttings possible.",
+    "source": {
+      "name": "ICAR-IIVR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "category": "fruits",
+    "botanicalName": "Mangifera indica",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "110-140 (flower to fruit)",
+    "suitableSoils": [
+      "Alluvial",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "22-36",
+    "waterNeed": "Withhold before flowering; irrigate during fruit set to marble stage",
+    "phRange": "5.5-7.5",
+    "kcByStage": {
+      "initial": 0.65,
+      "development": 0.8,
+      "mid": 0.9,
+      "late": 0.7
+    },
+    "fertiliserGuidance": "Age-based orchard manure + NPK ring application after harvest; check Zinc/Boron deficiency.",
+    "commonDiseases": [
+      "Powdery Mildew",
+      "Anthracnose",
+      "Mango Malformation",
+      "Die-back"
+    ],
+    "commonPests": [
+      "Mango Hopper",
+      "Mealybug",
+      "Fruit Fly",
+      "Stone Weevil"
+    ],
+    "harvestIndicators": "Shoulders rise above stem base, skin turns dull green-yellow, specific gravity 1.01-1.02.",
+    "source": {
+      "name": "ICAR-CISH / NHB",
+      "url": "https://www.nhb.gov.in"
+    }
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "category": "fruits",
+    "botanicalName": "Musa spp.",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "300-365",
+    "suitableSoils": [
+      "Alluvial",
+      "Loamy",
+      "Clay"
+    ],
+    "optimalTempC": "22-35",
+    "waterNeed": "High (drip irrigation + mulch strongly recommended)",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.85,
+      "mid": 1.15,
+      "late": 1
+    },
+    "fertiliserGuidance": "Heavy Potash feeder; apply organic compost + split N and K during vegetative & bunch stages.",
+    "commonDiseases": [
+      "Panama Wilt",
+      "Sigatoka Leaf Spot",
+      "Bunchy Top Virus"
+    ],
+    "commonPests": [
+      "Pseudostem Weevil",
+      "Rhizome Weevil",
+      "Aphids"
+    ],
+    "harvestIndicators": "Fruit angles round out, floral ends dry off, top leaves turn light green.",
+    "source": {
+      "name": "ICAR-NRCB",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "papaya",
+    "name": "Papaya",
+    "category": "fruits",
+    "botanicalName": "Carica papaya",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "240-300",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "22-34",
+    "waterNeed": "Moderate; zero tolerance to stagnant water",
+    "phRange": "6.0-7.0",
+    "kcByStage": {
+      "initial": 0.6,
+      "development": 0.85,
+      "mid": 1.05,
+      "late": 0.9
+    },
+    "fertiliserGuidance": "Raised beds prevent collar rot; regular balanced NPK + Boron/Zinc sprays where needed.",
+    "commonDiseases": [
+      "Papaya Ringspot Virus",
+      "Collar/Foot Rot",
+      "Anthracnose"
+    ],
+    "commonPests": [
+      "Aphids",
+      "Papaya Mealybug",
+      "Mites"
+    ],
+    "harvestIndicators": "Yellow tinge appears at apical fruit end.",
+    "source": {
+      "name": "ICAR-IIHR",
+      "url": "https://www.iihr.res.in"
+    }
+  },
+  {
+    "id": "guava",
+    "name": "Guava",
+    "category": "fruits",
+    "botanicalName": "Psidium guajava",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "120-150 (bahar)",
+    "suitableSoils": [
+      "Alluvial",
+      "Loamy",
+      "Red Laterite",
+      "Black Cotton"
+    ],
+    "optimalTempC": "18-34",
+    "waterNeed": "Moderate; Bahar regulation stops water pre-flowering",
+    "phRange": "5.5-7.8",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.75,
+      "mid": 0.9,
+      "late": 0.7
+    },
+    "fertiliserGuidance": "Prune lightly after harvest; apply FYM + balanced NPK per orchard age.",
+    "commonDiseases": [
+      "Guava Wilt",
+      "Anthracnose",
+      "Fruit Canker"
+    ],
+    "commonPests": [
+      "Fruit Fly",
+      "Bark-eating Caterpillar",
+      "Mealybug"
+    ],
+    "harvestIndicators": "Dark green skin lightens to pale green/creamy yellow.",
+    "source": {
+      "name": "ICAR-CISH",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "category": "fruits",
+    "botanicalName": "Punica granatum",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "150-180 (bahar)",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Red Laterite",
+      "Sandy"
+    ],
+    "optimalTempC": "20-36",
+    "waterNeed": "Moderate & uniform via drip (sudden moisture swings split fruits)",
+    "phRange": "6.0-7.8",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.7,
+      "mid": 0.9,
+      "late": 0.65
+    },
+    "fertiliserGuidance": "Maintain consistent soil moisture during fruit growth; apply FYM + K & Boron.",
+    "commonDiseases": [
+      "Bacterial Blight (Telya)",
+      "Cercospora Fruit Spot",
+      "Wilt"
+    ],
+    "commonPests": [
+      "Fruit Borer (Anar Butterfly)",
+      "Thrips",
+      "Mites"
+    ],
+    "harvestIndicators": "Rind turns deep red/amber and emits a metallic sound when tapped.",
+    "source": {
+      "name": "ICAR-NRCP",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "citrus",
+    "name": "Citrus (Lime / Orange)",
+    "category": "fruits",
+    "botanicalName": "Citrus aurantiifolia / reticulata",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "160-210",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "18-34",
+    "waterNeed": "Moderate via drip/ring basin",
+    "phRange": "5.8-7.5",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.7,
+      "mid": 0.85,
+      "late": 0.7
+    },
+    "fertiliserGuidance": "Sensitive to Zinc, Iron, and Manganese deficiency; apply FYM + micronutrients.",
+    "commonDiseases": [
+      "Citrus Canker",
+      "Gummosis (Phytophthora)",
+      "Greening (HLB)"
+    ],
+    "commonPests": [
+      "Citrus Psylla",
+      "Leaf Miner",
+      "Blackfly"
+    ],
+    "harvestIndicators": "Skin loses deep green and turns bright lime-yellow or orange.",
+    "source": {
+      "name": "ICAR-CCRI",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "grapes",
+    "name": "Grapes",
+    "category": "fruits",
+    "botanicalName": "Vitis vinifera",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "130-160 (post-pruning)",
+    "suitableSoils": [
+      "Loamy",
+      "Black Cotton",
+      "Red Laterite"
+    ],
+    "optimalTempC": "18-35",
+    "waterNeed": "Moderate via drip; dry weather needed near ripening",
+    "phRange": "6.5-7.8",
+    "kcByStage": {
+      "initial": 0.4,
+      "development": 0.7,
+      "mid": 0.85,
+      "late": 0.55
+    },
+    "fertiliserGuidance": "Petiole nutrient testing before flowering & berry development guides exact NPK.",
+    "commonDiseases": [
+      "Downy Mildew",
+      "Powdery Mildew",
+      "Anthracnose"
+    ],
+    "commonPests": [
+      "Thrips",
+      "Mealybug",
+      "Flea Beetle"
+    ],
+    "harvestIndicators": "TSS reaches 16-20° Brix depending on table/raisin variety.",
+    "source": {
+      "name": "ICAR-NRCG",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "category": "fruits",
+    "botanicalName": "Citrullus lanatus",
+    "seasons": [
+      "Summer",
+      "Rabi"
+    ],
+    "durationDays": "75-95",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "24-35",
+    "waterNeed": "Moderate; reduce irrigation 7-10 days before harvest for sweetness",
+    "phRange": "6.0-7.2",
+    "kcByStage": {
+      "initial": 0.45,
+      "development": 0.75,
+      "mid": 1,
+      "late": 0.7
+    },
+    "fertiliserGuidance": "Plastic mulch + drip fertigation boosts sugar content and saves moisture.",
+    "commonDiseases": [
+      "Powdery Mildew",
+      "Downy Mildew",
+      "Fusarium Wilt",
+      "Bud Necrosis"
+    ],
+    "commonPests": [
+      "Fruit Fly",
+      "Thrips",
+      "Red Pumpkin Beetle"
+    ],
+    "harvestIndicators": "Tendril near fruit stem dries, ground spot turns creamy yellow, hollow thump sound.",
+    "source": {
+      "name": "ICAR-IIHR",
+      "url": "https://www.iihr.res.in"
+    }
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "category": "flowers",
+    "botanicalName": "Rosa spp.",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "60-90 (flush cycle)",
+    "suitableSoils": [
+      "Loamy",
+      "Red Laterite",
+      "Alluvial"
+    ],
+    "optimalTempC": "15-28",
+    "waterNeed": "Moderate; avoid wetting foliage late in evening",
+    "phRange": "6.0-6.8",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.8,
+      "mid": 0.95,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Prune after monsoon/October; apply well-rotted FYM + vermicompost + balanced P & K for bloom quality.",
+    "commonDiseases": [
+      "Black Spot",
+      "Powdery Mildew",
+      "Die-back"
+    ],
+    "commonPests": [
+      "Thrips",
+      "Red Spider Mite",
+      "Aphids",
+      "Chafer Beetle"
+    ],
+    "harvestIndicators": "Cut buds when 1-2 outer petals begin to unfurl early in the morning.",
+    "source": {
+      "name": "ICAR-DFR / IIHR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "marigold",
+    "name": "Marigold (Genda)",
+    "category": "flowers",
+    "botanicalName": "Tagetes erecta / patula",
+    "seasons": [
+      "Kharif",
+      "Rabi",
+      "Summer"
+    ],
+    "durationDays": "60-85",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial",
+      "Sandy"
+    ],
+    "optimalTempC": "15-30",
+    "waterNeed": "Moderate",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.75,
+      "mid": 0.95,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Pinch apical tips 30 days after transplanting to promote bushy branching and extra flowers.",
+    "commonDiseases": [
+      "Alternaria Leaf Spot",
+      "Powdery Mildew",
+      "Damping Off"
+    ],
+    "commonPests": [
+      "Red Spider Mite",
+      "Bud Borer",
+      "Thrips"
+    ],
+    "harvestIndicators": "Pick fully opened uniform flowers in cool morning hours.",
+    "source": {
+      "name": "ICAR-DFR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "jasmine",
+    "name": "Jasmine (Mogra)",
+    "category": "flowers",
+    "botanicalName": "Jasminum sambac",
+    "seasons": [
+      "Summer",
+      "Kharif",
+      "Whole Year"
+    ],
+    "durationDays": "Perennial (seasonal flush)",
+    "suitableSoils": [
+      "Loamy",
+      "Red Laterite",
+      "Alluvial"
+    ],
+    "optimalTempC": "20-35",
+    "waterNeed": "Moderate; light stress & pruning induces summer flowering",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.75,
+      "mid": 0.95,
+      "late": 0.7
+    },
+    "fertiliserGuidance": "Prune bushes Nov-Dec, then apply FYM + balanced NPK + micronutrients (Fe/Zn).",
+    "commonDiseases": [
+      "Leaf Blight (Cercospora)",
+      "Root Rot",
+      "Rust"
+    ],
+    "commonPests": [
+      "Jasmine Budworm",
+      "Blossom Midge",
+      "Red Spider Mite"
+    ],
+    "harvestIndicators": "Harvest plump, unopened creamy-white buds early morning before sunrise.",
+    "source": {
+      "name": "TNAU Agritech / IIHR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "chrysanthemum",
+    "name": "Chrysanthemum",
+    "category": "flowers",
+    "botanicalName": "Chrysanthemum morifolium",
+    "seasons": [
+      "Rabi"
+    ],
+    "durationDays": "90-120",
+    "suitableSoils": [
+      "Loamy",
+      "Sandy",
+      "Alluvial"
+    ],
+    "optimalTempC": "14-26",
+    "waterNeed": "Moderate with good drainage",
+    "phRange": "6.2-7.0",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.8,
+      "mid": 1,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Pinching at 4 and 7 weeks increases bloom count; balanced NPK + compost.",
+    "commonDiseases": [
+      "Septoria Leaf Spot",
+      "Powdery Mildew",
+      "Wilt"
+    ],
+    "commonPests": [
+      "Aphids",
+      "Thrips",
+      "Leaf Miner"
+    ],
+    "harvestIndicators": "Cut when outer ray florets fully expand and center is fresh.",
+    "source": {
+      "name": "ICAR-DFR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut",
+    "category": "plantation_medicinal",
+    "botanicalName": "Cocos nucifera",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "Perennial",
+    "suitableSoils": [
+      "Sandy",
+      "Alluvial",
+      "Red Laterite"
+    ],
+    "optimalTempC": "22-34",
+    "waterNeed": "Moderate to High (basin/drip + husk burial conserves moisture)",
+    "phRange": "5.5-7.8",
+    "kcByStage": {
+      "initial": 0.8,
+      "development": 0.9,
+      "mid": 0.95,
+      "late": 0.9
+    },
+    "fertiliserGuidance": "Apply annual organic compost + Boron/Magnesium alongside palm-basin NPK in two splits.",
+    "commonDiseases": [
+      "Bud Rot",
+      "Basal Stem Rot",
+      "Root Wilt"
+    ],
+    "commonPests": [
+      "Rhinoceros Beetle",
+      "Red Palm Weevil",
+      "Eriophyid Mite"
+    ],
+    "harvestIndicators": "11-12 month nuts for copra/dry coconut; 6-7 months for tender water.",
+    "source": {
+      "name": "ICAR-CPCRI",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "turmeric",
+    "name": "Turmeric",
+    "category": "plantation_medicinal",
+    "botanicalName": "Curcuma longa",
+    "seasons": [
+      "Kharif"
+    ],
+    "durationDays": "210-270",
+    "suitableSoils": [
+      "Loamy",
+      "Red Laterite",
+      "Alluvial"
+    ],
+    "optimalTempC": "20-34",
+    "waterNeed": "Moderate; raised beds + leaf mulch critical",
+    "phRange": "5.5-7.2",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.85,
+      "mid": 1.1,
+      "late": 0.65
+    },
+    "fertiliserGuidance": "Heavy mulch with green leaves/FYM + Potash-rich balanced schedule.",
+    "commonDiseases": [
+      "Rhizome Rot",
+      "Leaf Blotch",
+      "Leaf Spot"
+    ],
+    "commonPests": [
+      "Shoot Borer",
+      "Rhizome Scale"
+    ],
+    "harvestIndicators": "Leaves turn dry golden yellow and fall down naturally.",
+    "source": {
+      "name": "ICAR-IISR Spices",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "ginger",
+    "name": "Ginger",
+    "category": "plantation_medicinal",
+    "botanicalName": "Zingiber officinale",
+    "seasons": [
+      "Kharif"
+    ],
+    "durationDays": "210-250",
+    "suitableSoils": [
+      "Loamy",
+      "Red Laterite",
+      "Sandy"
+    ],
+    "optimalTempC": "20-32",
+    "waterNeed": "Moderate with strict drainage",
+    "phRange": "5.5-6.8",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.85,
+      "mid": 1.05,
+      "late": 0.65
+    },
+    "fertiliserGuidance": "Select disease-free seed rhizomes; generous mulch + Trichoderma-enriched FYM.",
+    "commonDiseases": [
+      "Soft Rot (Pythium)",
+      "Bacterial Wilt",
+      "Leaf Spot"
+    ],
+    "commonPests": [
+      "Shoot Borer",
+      "Rhizome Fly"
+    ],
+    "harvestIndicators": "Stems dry and turn yellow (6 months for green ginger; 8 months for dry ginger).",
+    "source": {
+      "name": "ICAR-IISR Spices",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "tulsi",
+    "name": "Tulsi (Holy Basil)",
+    "category": "plantation_medicinal",
+    "botanicalName": "Ocimum tenuiflorum",
+    "seasons": [
+      "Kharif",
+      "Summer",
+      "Whole Year"
+    ],
+    "durationDays": "90-110 (first cut)",
+    "suitableSoils": [
+      "Loamy",
+      "Sandy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "20-35",
+    "waterNeed": "Light to Moderate; avoid soggy soil",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.5,
+      "development": 0.75,
+      "mid": 0.9,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Organic vermicompost/FYM preferred for medicinal oil purity; avoid synthetic residues.",
+    "commonDiseases": [
+      "Powdery Mildew",
+      "Leaf Blight",
+      "Root Rot"
+    ],
+    "commonPests": [
+      "Leaf Roller",
+      "Lacewing Bug"
+    ],
+    "harvestIndicators": "Harvest at full bloom initiation on sunny mornings for highest essential oil.",
+    "source": {
+      "name": "ICAR-DMAPR / NMPB",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "aloe-vera",
+    "name": "Aloe Vera",
+    "category": "plantation_medicinal",
+    "botanicalName": "Aloe barbadensis miller",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "240-360",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "20-38",
+    "waterNeed": "Very Low (succulent; rots if overwatered)",
+    "phRange": "6.5-8.2",
+    "kcByStage": {
+      "initial": 0.3,
+      "development": 0.4,
+      "mid": 0.5,
+      "late": 0.45
+    },
+    "fertiliserGuidance": "Light FYM/compost annually; minimal chemical inputs.",
+    "commonDiseases": [
+      "Leaf Spot",
+      "Basal Soft Rot (from overwatering)"
+    ],
+    "commonPests": [
+      "Mealybug",
+      "Scale Insects"
+    ],
+    "harvestIndicators": "Mature thick outer leaves cut cleanly near base.",
+    "source": {
+      "name": "ICAR-DMAPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "ashwagandha",
+    "name": "Ashwagandha",
+    "category": "plantation_medicinal",
+    "botanicalName": "Withania somnifera",
+    "seasons": [
+      "Late Kharif",
+      "Rabi"
+    ],
+    "durationDays": "150-180",
+    "suitableSoils": [
+      "Sandy",
+      "Loamy",
+      "Red Laterite"
+    ],
+    "optimalTempC": "18-32",
+    "waterNeed": "Very Low (rainfed/1-2 life-saving irrigations)",
+    "phRange": "7.0-8.2",
+    "kcByStage": {
+      "initial": 0.35,
+      "development": 0.6,
+      "mid": 0.75,
+      "late": 0.45
+    },
+    "fertiliserGuidance": "Grows well on organic manure in marginal well-drained soils.",
+    "commonDiseases": [
+      "Seedling Rot",
+      "Alternaria Leaf Blight"
+    ],
+    "commonPests": [
+      "Mites",
+      "Epilachna Beetle"
+    ],
+    "harvestIndicators": "Leaves dry and berries turn orange-red; harvest entire root intact.",
+    "source": {
+      "name": "ICAR-DMAPR",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "curry-leaf",
+    "name": "Curry Leaf (Kadi Patta)",
+    "category": "plantation_medicinal",
+    "botanicalName": "Murraya koenigii",
+    "seasons": [
+      "Whole Year"
+    ],
+    "durationDays": "Perennial",
+    "suitableSoils": [
+      "Red Laterite",
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "20-36",
+    "waterNeed": "Moderate",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.55,
+      "development": 0.75,
+      "mid": 0.85,
+      "late": 0.75
+    },
+    "fertiliserGuidance": "Organic manure + foliar iron/magnesium if interveinal chlorosis appears.",
+    "commonDiseases": [
+      "Leaf Spot"
+    ],
+    "commonPests": [
+      "Citrus Psylla",
+      "Scale Insects",
+      "Tortoise Beetle"
+    ],
+    "harvestIndicators": "Prune leafy shoots every 2.5-3 months leaving healthy buds.",
+    "source": {
+      "name": "TNAU Agritech",
+      "url": "https://icar.org.in"
+    }
+  },
+  {
+    "id": "mint",
+    "name": "Mint (Pudina / Mentha)",
+    "category": "plantation_medicinal",
+    "botanicalName": "Mentha arvensis / spicata",
+    "seasons": [
+      "Summer",
+      "Rabi",
+      "Whole Year"
+    ],
+    "durationDays": "90-110",
+    "suitableSoils": [
+      "Loamy",
+      "Alluvial"
+    ],
+    "optimalTempC": "18-32",
+    "waterNeed": "Frequent light irrigation",
+    "phRange": "6.0-7.5",
+    "kcByStage": {
+      "initial": 0.6,
+      "development": 0.9,
+      "mid": 1.15,
+      "late": 0.95
+    },
+    "fertiliserGuidance": "Apply FYM + split Nitrogen after first harvest for rapid regrowth.",
+    "commonDiseases": [
+      "Mint Rust",
+      "Powdery Mildew",
+      "Stolon Rot"
+    ],
+    "commonPests": [
+      "Hairy Caterpillar",
+      "Aphids"
+    ],
+    "harvestIndicators": "Lower leaves turn slightly yellow and oil aroma peaks before full bloom.",
+    "source": {
+      "name": "CSIR-CIMAP / ICAR",
+      "url": "https://icar.org.in"
+    }
+  }
+]

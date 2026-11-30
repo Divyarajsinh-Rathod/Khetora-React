@@ -1,0 +1,225 @@
+{
+  "empirical_sensor_benchmarks": {
+    "gcek_odisha_india": {
+      "dataset": "GCEKIoTCommunity Odisha India (Paddy & Groundnut, n=150)",
+      "train_rows": 112,
+      "test_rows": 38,
+      "models": {
+        "DecisionTree": {
+          "accuracy": 0.9474,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1_score": 0.8571,
+          "confusion_matrix": [
+            [
+              30,
+              2
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        },
+        "RandomForest": {
+          "accuracy": 0.9474,
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1_score": 0.8333,
+          "confusion_matrix": [
+            [
+              31,
+              1
+            ],
+            [
+              1,
+              5
+            ]
+          ]
+        },
+        "GradientBoosting": {
+          "accuracy": 0.9737,
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1_score": 0.9231,
+          "confusion_matrix": [
+            [
+              31,
+              1
+            ],
+            [
+              0,
+              6
+            ]
+          ]
+        }
+      }
+    },
+    "cotton_pump_csv": {
+      "dataset": "Smart Irrigation Cotton Moisture/Temp CSV (n=200)",
+      "train_rows": 150,
+      "test_rows": 50,
+      "RandomForest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "confusion_matrix": [
+          [
+            13,
+            0
+          ],
+          [
+            0,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "sensorless_weather_advisor": {
+    "dataset_provenance": "FAO-56 Penman-Monteith water-balance reference scenarios (n=8000) \u2014 Prototype sensorless model until calibrated with local field tensiometer trials",
+    "classes": [
+      "NO_IRRIGATION",
+      "LOW_MONITOR",
+      "MODERATE_SOON",
+      "HIGH_URGENT"
+    ],
+    "split": {
+      "train": 5600,
+      "validation": 1200,
+      "test": 1200
+    },
+    "validation_comparison": {
+      "DecisionTreeClassifier": {
+        "accuracy": 0.8142,
+        "precision": 0.8201,
+        "recall": 0.8142,
+        "f1_score": 0.8166,
+        "confusion_matrix": [
+          [
+            444,
+            41,
+            1,
+            2
+          ],
+          [
+            34,
+            117,
+            40,
+            0
+          ],
+          [
+            1,
+            38,
+            165,
+            22
+          ],
+          [
+            2,
+            1,
+            41,
+            251
+          ]
+        ]
+      },
+      "RandomForestClassifier": {
+        "accuracy": 0.8717,
+        "precision": 0.8695,
+        "recall": 0.8717,
+        "f1_score": 0.8704,
+        "confusion_matrix": [
+          [
+            465,
+            22,
+            0,
+            1
+          ],
+          [
+            30,
+            134,
+            25,
+            2
+          ],
+          [
+            1,
+            23,
+            175,
+            27
+          ],
+          [
+            2,
+            2,
+            19,
+            272
+          ]
+        ]
+      },
+      "GradientBoostingClassifier": {
+        "accuracy": 0.9083,
+        "precision": 0.9102,
+        "recall": 0.9083,
+        "f1_score": 0.9091,
+        "confusion_matrix": [
+          [
+            464,
+            24,
+            0,
+            0
+          ],
+          [
+            11,
+            158,
+            21,
+            1
+          ],
+          [
+            0,
+            20,
+            190,
+            16
+          ],
+          [
+            1,
+            0,
+            16,
+            278
+          ]
+        ]
+      }
+    },
+    "selected_model": "GradientBoostingClassifier",
+    "held_out_test_metrics": {
+      "accuracy": 0.9025,
+      "precision": 0.9057,
+      "recall": 0.9025,
+      "f1_score": 0.9037,
+      "confusion_matrix": [
+        [
+          465,
+          24,
+          0,
+          0
+        ],
+        [
+          16,
+          154,
+          20,
+          1
+        ],
+        [
+          0,
+          22,
+          195,
+          9
+        ],
+        [
+          0,
+          0,
+          25,
+          269
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Khetora is a smart farming companion that turns field observations into clear next steps." />
+    <meta name="theme-color" content="#12352a" />
+    <title>Khetora | Smart Farming, Clear Decisions</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312352a'/%3E%3Cpath d='M18 42c16-2 25-12 28-28-16 2-26 11-28 28Z' fill='%23d9ee9a'/%3E%3Cpath d='M22 38c7-7 13-12 20-17' stroke='%2312352a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              forest: "#12352a",
+              leaf: "#d9ee9a",
+              clay: "#e8754a",
+              sand: "#f7f3ea"
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(18, 53, 42, 0.12)"
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+
+  <body class="bg-sand text-slate-800 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <header class="sticky top-0 z-50 border-b border-forest/10 bg-sand/95 backdrop-blur dark:border-white/10 dark:bg-slate-950/95">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <a href="#home" class="flex items-center gap-3" aria-label="Khetora home">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-forest text-xl text-leaf shadow-soft">K</span>
+          <span>
+            <strong class="block text-lg leading-none text-forest dark:text-leaf">Khetora</strong>
+            <small class="text-xs font-medium text-slate-500 dark:text-slate-400">Smart farming companion</small>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-semibold md:flex" aria-label="Primary navigation">
+          <a class="hover:text-clay" href="#insights">Insights</a>
+          <a class="hover:text-clay" href="#planner">Field planner</a>
+          <a class="hover:text-clay" href="#approach">Approach</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="themeButton" class="rounded-xl border border-forest/15 px-3 py-2 text-sm font-semibold text-forest hover:bg-white dark:border-white/15 dark:text-leaf dark:hover:bg-slate-900" type="button" aria-label="Switch colour theme">Theme</button>
+          <button id="menuButton" class="rounded-xl border border-forest/15 px-3 py-2 text-sm font-semibold text-forest md:hidden dark:border-white/15 dark:text-leaf" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+        </div>
+      </div>
+      <nav id="mobileMenu" class="hidden border-t border-forest/10 px-5 py-4 md:hidden dark:border-white/10" aria-label="Mobile navigation">
+        <div class="mx-auto flex max-w-6xl flex-col gap-3 text-sm font-semibold">
+          <a href="#insights">Insights</a>
+          <a href="#planner">Field planner</a>
+          <a href="#approach">Approach</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="overflow-hidden">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.1fr_.9fr] md:py-24">
+          <div>
+            <p class="mb-5 inline-flex rounded-full bg-leaf px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-forest">Field intelligence, made practical</p>
+            <h1 class="max-w-3xl text-5xl font-black leading-[1.02] tracking-tight text-forest sm:text-6xl dark:text-leaf">Grow with clearer <span class="text-clay">next steps.</span></h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">Khetora helps farmers record simple field observations and turn them into timely, understandable crop-care guidance.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#planner" class="rounded-xl bg-forest px-5 py-3 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-[#0c261d]">Try the field planner</a>
+              <a href="#approach" class="rounded-xl border border-forest/20 px-5 py-3 text-sm font-bold text-forest transition hover:bg-white dark:text-leaf dark:hover:bg-slate-900">See how it works</a>
+            </div>
+            <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-300">
+              <span><strong class="text-forest dark:text-leaf">Simple inputs</strong><br />Soil, crop and weather</span>
+              <span><strong class="text-forest dark:text-leaf">Clear output</strong><br />One practical field note</span>
+            </div>
+          </div>
+
+          <div class="relative rounded-[2rem] bg-forest p-6 text-white shadow-soft sm:p-8">
+            <div class="absolute right-0 top-0 h-32 w-32 rounded-bl-[5rem] bg-clay"></div>
+            <div class="relative">
+              <div class="flex items-center justify-between">
+                <p class="text-sm font-semibold text-leaf">TODAY'S FIELD PULSE</p>
+                <span class="rounded-full bg-white/10 px-3 py-1 text-xs">Prototype</span>
+              </div>
+              <h2 class="mt-7 text-3xl font-black">Tomato plot<br /><span class="text-leaf">ready for review</span></h2>
+              <div class="mt-8 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-white/10 p-4"><p class="text-xs text-white/60">Soil moisture</p><strong class="mt-1 block text-2xl">Medium</strong></div>
+                <div class="rounded-2xl bg-white/10 p-4"><p class="text-xs text-white/60">Weather</p><strong class="mt-1 block text-2xl">Warm</strong></div>
+              </div>
+              <div class="mt-3 rounded-2xl bg-leaf p-4 text-forest">
+                <p class="text-xs font-bold uppercase tracking-wide">Suggested action</p>
+                <p class="mt-1 font-semibold">Check leaf undersides before watering again.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="insights" class="border-y border-forest/10 bg-white py-16 dark:border-white/10 dark:bg-slate-900">
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[0.15em] text-clay">Farm signals</p>
+              <h2 class="mt-2 text-3xl font-black text-forest dark:text-leaf">See the field before problems grow.</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">A clean summary keeps the focus on what needs attention today.</p>
+          </div>
+          <div class="mt-9 grid gap-5 md:grid-cols-3">
+            <article class="rounded-3xl border border-forest/10 p-6 transition hover:-translate-y-1 hover:shadow-soft dark:border-white/10">
+              <span class="text-3xl">01</span><h3 class="mt-5 text-xl font-extrabold text-forest dark:text-leaf">Observe</h3>
+              <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">Record crop condition, soil moisture and weather in a few simple words.</p>
+            </article>
+            <article class="rounded-3xl border border-forest/10 p-6 transition hover:-translate-y-1 hover:shadow-soft dark:border-white/10">
+              <span class="text-3xl">02</span><h3 class="mt-5 text-xl font-extrabold text-forest dark:text-leaf">Understand</h3>
+              <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">Group field signals into an easy view instead of scattered notes.</p>
+            </article>
+            <article class="rounded-3xl border border-forest/10 p-6 transition hover:-translate-y-1 hover:shadow-soft dark:border-white/10">
+              <span class="text-3xl">03</span><h3 class="mt-5 text-xl font-extrabold text-forest dark:text-leaf">Act</h3>
+              <p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">Get one clear action to discuss, verify and apply in the field.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="planner" class="py-16">
+        <div class="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-[.8fr_1.2fr]">
+          <div class="prose prose-slate max-w-none dark:prose-invert">
+            <p class="font-bold uppercase tracking-[0.15em] text-clay">Interactive prototype</p>
+            <h2 class="text-4xl font-black text-forest dark:text-leaf">Build a quick field note.</h2>
+            <p>Choose the current soil and crop condition. Khetora gives a short, practical starting point. This prototype keeps the final decision with the farmer.</p>
+            <p class="text-sm"><strong>Why this matters:</strong> the same crop may need a different action when soil and weather conditions change.</p>
+          </div>
+
+          <div class="rounded-[2rem] border border-forest/10 bg-white p-6 shadow-soft dark:border-white/10 dark:bg-slate-900 sm:p-8">
+            <form id="fieldForm" class="grid gap-5 sm:grid-cols-2">
+              <label class="text-sm font-bold text-forest dark:text-leaf">Soil moisture
+                <select id="moisture" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-medium text-slate-700 outline-none focus:border-clay dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                  <option value="dry">Dry</option><option value="medium" selected>Medium</option><option value="wet">Wet</option>
+                </select>
+              </label>
+              <label class="text-sm font-bold text-forest dark:text-leaf">Crop condition
+                <select id="condition" class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-medium text-slate-700 outline-none focus:border-clay dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
+                  <option value="healthy" selected>Healthy leaves</option><option value="yellow">Yellow leaves</option><option value="spots">Leaf spots</option>
+                </select>
+              </label>
+              <button class="rounded-xl bg-clay px-5 py-3 text-sm font-bold text-white transition hover:bg-[#ce603a] sm:col-span-2" type="submit">Generate field note</button>
+            </form>
+            <div id="fieldNote" class="mt-6 rounded-2xl bg-leaf p-5 text-forest" aria-live="polite">
+              <p class="text-xs font-bold uppercase tracking-[0.14em]">Field note</p>
+              <p class="mt-2 font-semibold">Medium moisture and healthy leaves: inspect the plot tomorrow morning and water only if the top soil feels dry.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" class="bg-forest py-16 text-white">
+        <div class="mx-auto max-w-6xl px-5">
+          <div class="grid gap-10 md:grid-cols-[1fr_.8fr] md:items-end">
+            <div><p class="text-sm font-bold uppercase tracking-[0.15em] text-leaf">Responsible by design</p><h2 class="mt-3 text-4xl font-black">Helpful guidance starts with understandable data.</h2></div>
+            <p class="leading-7 text-white/75">Khetora is a student prototype for agriculture and food technology. It supports observation and discussion, while farmers remain in control of every field decision.</p>
+          </div>
+          <div class="mt-10 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-white/15 p-5"><strong class="text-leaf">Readable</strong><p class="mt-2 text-sm leading-6 text-white/70">Simple language instead of confusing technical terms.</p></div>
+            <div class="rounded-2xl border border-white/15 p-5"><strong class="text-leaf">Responsive</strong><p class="mt-2 text-sm leading-6 text-white/70">A layout that stays usable on phones, tablets and desktops.</p></div>
+            <div class="rounded-2xl border border-white/15 p-5"><strong class="text-leaf">Practical</strong><p class="mt-2 text-sm leading-6 text-white/70">Small interactions that demonstrate the idea without complex code.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#0c261d] py-8 text-sm text-white/70">
+      <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-5 sm:flex-row"><p><strong class="text-leaf">Khetora</strong> - Smart farming, clear decisions.</p></div>
+    </footer>
+
+    <script>
+      const page = document.documentElement;
+      const themeButton = document.getElementById("themeButton");
+      const menuButton = document.getElementById("menuButton");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const fieldForm = document.getElementById("fieldForm");
+      const fieldNote = document.getElementById("fieldNote");
+
+      themeButton.addEventListener("click", () => page.classList.toggle("dark"));
+      menuButton.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("hidden") === false;
+        menuButton.setAttribute("aria-expanded", isOpen);
+      });
+      fieldForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const moisture = document.getElementById("moisture").value;
+        const condition = document.getElementById("condition").value;
+        const notes = {
+          dry: "Soil is dry: check irrigation lines and water slowly near the roots during a cooler part of the day.",
+          medium: "Soil moisture is medium: avoid extra watering now and inspect the top soil again tomorrow morning.",
+          wet: "Soil is wet: pause watering and check drainage around the plot before adding more water."
+        };
+        const cropCheck = {
+          healthy: " Leaves look healthy, so continue the normal observation routine.",
+          yellow: " Yellow leaves need a closer check for nutrient, watering or root-stress signs.",
+          spots: " Leaf spots need an early inspection to identify whether pests or disease may be present."
+        };
+        fieldNote.innerHTML = '<p class="text-xs font-bold uppercase tracking-[0.14em]">Field note</p><p class="mt-2 font-semibold">' + notes[moisture] + cropCheck[condition] + "</p>";
+      });
+    </script>
+  </body>
+</html>

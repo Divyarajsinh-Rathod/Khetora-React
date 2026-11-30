@@ -1,0 +1,32 @@
+KHETORA AI — START HERE (macOS)
+
+1. Requirements:
+   - Node.js 20.17.0 or newer
+   - Python 3.10+ (macOS Python 3.14 at /usr/local/bin/python3 already has ML packages installed; or use ml/.venv)
+
+2. Optional AI / LLM API Keys (for full conversational AI & Vision Plant Doctor):
+   - Copy server/.env.example to server/.env
+   - Add GEMINI_API_KEY (recommended) or OPENAI_API_KEY / GROQ_API_KEY / OLLAMA_BASE_URL
+
+3. Open THREE terminals inside Khetora_Integrated:
+
+TERMINAL 1 — PYTHON ML ENGINE (port 8001)
+  cd ml
+  /usr/local/bin/python3 app.py
+  (Or: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python app.py)
+
+TERMINAL 2 — EXPRESS + SQLITE BACKEND (port 3001)
+  cd server
+  npm install
+  npm start
+
+TERMINAL 3 — REACT + VITE FRONTEND (port 5173)
+  npm install
+  npm run dev
+
+4. Open http://localhost:5173 in your browser (or your MacBook local IP from mobile on the same Wi-Fi).
+   Note: Camera access (getUserMedia) on a mobile browser over LAN requires HTTPS or localhost;
+   a phone-camera file picker fallback is also provided automatically.
+
+More details & API setup: README.md
+Exercise 8 API tests: EXERCISE8_API_TESTING.md

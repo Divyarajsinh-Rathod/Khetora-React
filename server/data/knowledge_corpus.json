@@ -1,0 +1,200 @@
+[
+  {
+    "id": "tomato-yellow-leaves",
+    "title": "Tomato Yellowing Leaves: Causes & Step-by-Step Diagnosis",
+    "category": "plant_health",
+    "keywords": ["tomato", "yellow", "leaves", "chlorosis", "blight", "nitrogen", "magnesium", "wilt", "leaf curl", "tamatar", "pila"],
+    "content": "Yellowing tomato leaves can come from 5 main causes: (1) Lower oldest leaves turning uniformly pale yellow often indicates Nitrogen deficiency or waterlogged roots blocking uptake. (2) Yellowing with interveinal green veins suggests Magnesium or Iron deficiency. (3) Yellow halos around concentric dark-brown target rings point to Early Blight (Alternaria solani). (4) Upward curling and yellowing of young top leaves with stunted growth suggests Tomato Leaf Curl Virus spread by whiteflies. (5) Sudden daytime wilting with yellowing may indicate Fusarium/Bacterial wilt. Steps: Check soil drainage first; remove heavily blighted lower leaves; inspect leaf undersides for whiteflies; use yellow sticky traps; avoid overhead evening irrigation; confirm with your local Krishi Vigyan Kendra (KVK) before applying fungicides.",
+    "source_name": "ICAR-IIHR & TNAU Agritech Portal",
+    "source_url": "https://www.iihr.res.in"
+  },
+  {
+    "id": "rose-cultivation-care",
+    "title": "How to Grow Healthy Roses: Planting, Pruning & Disease Prevention",
+    "category": "flowers",
+    "keywords": ["rose", "gulab", "flower", "garden", "pruning", "black spot", "powdery mildew", "thrips"],
+    "content": "Roses thrive in 6+ hours of morning sunlight and well-drained loamy soil (pH 6.0-6.8). Plant budded saplings in 45x45 cm pits enriched with 5-8 kg well-decomposed FYM or vermicompost. Keep the bud union 2-3 cm above soil level. Water deeply at the base in the morning rather than wetting leaves at night, which triggers Black Spot and Powdery Mildew. Lightly prune in October (post-monsoon) removing dead, crossing, and weak stems, sealing cut tips with copper-based paste. Watch for crinkled new buds caused by thrips or mites; neem oil (azadirachtin) sprays early morning help suppress soft-bodied pests.",
+    "source_name": "ICAR Directorate of Floricultural Research (DFR)",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "chilli-fertiliser-ipm",
+    "title": "Chilli Fertiliser Management & Leaf Curl Pest Control",
+    "category": "vegetables",
+    "keywords": ["chilli", "mirchi", "fertiliser", "fertilizer", "leaf curl", "thrips", "mites", "npk", "anthracnose"],
+    "content": "For chilli (Capsicum annuum), apply 15-20 tonnes/ha well-rotted FYM during land preparation and follow Soil Health Card recommendations rather than excess Urea (which creates soft lush shoots vulnerable to thrips and mites). Split Nitrogen into 2-3 doses alongside full basal Phosphorus and Potash. For upward leaf curl (thrips) or downward boat-shaped curl (yellow mites), install blue/yellow sticky traps, grow 2 border rows of maize/sorghum as barrier crop, and spray neem seed kernel extract (NSKE 5%) early in infestation. Remove virus-infected plants promptly and consult your KVK for stage-appropriate CIBRC-registered options.",
+    "source_name": "ICAR-IIVR & TNAU Agritech Portal",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "brinjal-pest-ipm",
+    "title": "Brinjal Shoot and Fruit Borer Integrated Pest Management (IPM)",
+    "category": "pests",
+    "keywords": ["brinjal", "eggplant", "baingan", "insects", "borer", "pests", "pheromone", "wilt"],
+    "content": "Brinjal Shoot and Fruit Borer (Leucinodes orbonalis) is the major pest of brinjal. Non-chemical IPM steps: (1) Clip and destroy drooping/wilted tender shoots weekly before larvae move to fruits. (2) Install pheromone traps (Lucin-lure) at 12-15 traps/ha to monitor and trap male moths. (3) Avoid planting brinjal continuously in the same plot; rotate with pulses or maize. (4) Use Trichoderma-enriched compost in soil to suppress bacterial/fungal wilt. (5) Use neem cake in soil and follow CIBRC/KVK waiting periods before picking edible fruits.",
+    "source_name": "ICAR-NCIPM / IIVR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "wheat-irrigation-cri",
+    "title": "When to Irrigate Wheat: Critical Growth Stages",
+    "category": "irrigation",
+    "keywords": ["wheat", "gehu", "water", "irrigation", "cri", "crown root", "flowering", "milking"],
+    "content": "If irrigation water is limited or regular, the single most critical stage in wheat is Crown Root Initiation (CRI), around 20-25 days after sowing (DAS). Missing irrigation at CRI sharply reduces tillering and final yield. Subsequent critical stages are: Tillering (40-45 DAS), Late Jointing (60-65 DAS), Flowering (80-85 DAS), Milk Stage (100-105 DAS), and Dough Stage (115-120 DAS). On heavy black soils, fewer deep irrigations are needed than on sandy soils. Always check upcoming 48-hour rainfall forecasts before irrigating to avoid lodging.",
+    "source_name": "ICAR-IIWBR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "heavy-rain-preparedness",
+    "title": "Protecting Crops When Heavy Rain Is Forecasted",
+    "category": "weather",
+    "keywords": ["heavy rain", "rainfall", "flood", "drainage", "waterlogging", "storm", "spray"],
+    "content": "When heavy rainfall (>35 mm/day) is forecast: (1) Clear peripheral and inter-row drainage channels immediately, especially for pulses, maize, vegetables, papaya, and chilli which suffer severe root rot if standing water stays over 12-24 hours. (2) Postpone foliar spraying of pesticides or liquid fertilisers because rain washes off spray and wastes money. (3) Delay Nitrogen top-dressing until rain recedes to avoid leaching runoff. (4) Stake tall vegetables (tomato, banana bunches) and harvest mature fruits/vegetables early. (5) After water drains, watch closely for fungal root rot and foliar blights.",
+    "source_name": "ICAR Agro-Met Advisory Services",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "soil-quality-improvement",
+    "title": "How to Improve Farm Soil Quality & Organic Carbon",
+    "category": "soil_health",
+    "keywords": ["soil", "quality", "organic", "compost", "fym", "green manure", "ph", "fertility", "health card"],
+    "content": "Healthy Indian farm soils need organic carbon above 0.5-0.75% to retain moisture and nutrients. Practical steps: (1) Test soil every 2 years under the Soil Health Card scheme (soilhealth.dac.gov.in) to avoid blind excess Urea/DAP use. (2) Apply 5-10 tonnes/ha well-decomposed Farmyard Manure (FYM), vermicompost, or enriched pressmud. (3) Practice crop rotation with legumes (moong, urad, chana, dhaincha/sunhemp green manuring) to fix atmospheric nitrogen naturally. (4) Retain crop residues as surface mulch instead of burning stubble. (5) Correct acidic soil with agricultural lime or sodic soil with gypsum only according to soil lab recommendations.",
+    "source_name": "Soil Health Card Portal / ICAR-IISS",
+    "source_url": "https://soilhealth.dac.gov.in"
+  },
+  {
+    "id": "pesticide-safety-cibrc",
+    "title": "Safe Plant Protection & Pesticide Precautions",
+    "category": "plant_health",
+    "keywords": ["pesticide", "fungicide", "insecticide", "spray", "safety", "organic", "neem", "dosage"],
+    "content": "Never guess pesticide dosages or mix incompatible chemicals. Always follow Integrated Pest Management (IPM): monitor pest levels first, remove infected leaves, use pheromone/sticky traps, and prefer neem/Trichoderma/Beauveria bio-agents before chemical sprays. Only use products approved by CIBRC (Central Insecticides Board & Registration Committee) for that specific crop and pest, strictly follow the product label dilution and Pre-Harvest Interval (PHI), wear gloves/mask/eye protection, spray during calm morning/late afternoon hours (avoiding pollinators/bees during bloom), and verify locally with your nearest Krishi Vigyan Kendra (KVK).",
+    "source_name": "CIBRC / ICAR-NCIPM",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "govt-schemes-overview",
+    "title": "Key Central Government Schemes for Indian Farmers",
+    "category": "schemes",
+    "keywords": ["scheme", "yojana", "pm-kisan", "pmfby", "insurance", "subsidy", "drip", "loan", "kcc", "solar", "enam"],
+    "content": "Major verified central farmer schemes: (1) PM-KISAN (pmkisan.gov.in): ₹6,000/year in three ₹2,000 installments for eligible landholding farmer families. (2) PMFBY (pmfby.gov.in): Crop insurance at 2% Kharif, 1.5% Rabi, 5% commercial/horticultural premium. (3) Soil Health Card (soilhealth.dac.gov.in): Free/subsidised soil nutrient report. (4) PMKSY Per Drop More Crop (pmksy.gov.in): Drip & sprinkler micro-irrigation support. (5) e-NAM (enam.gov.in): Electronic APMC mandi price discovery. (6) KCC via JanSamarth (jansamarth.in): Working-capital crop credit. Always apply only on official .gov.in portals or CSC/bank branches.",
+    "source_name": "Ministry of Agriculture & Farmers Welfare",
+    "source_url": "https://pmkisan.gov.in"
+  },
+  {
+    "id": "rice-water-awd",
+    "title": "Rice Water Saving & Disease Management (AWD & Blast Control)",
+    "category": "cereals_pulses",
+    "keywords": ["rice", "paddy", "dhan", "water", "blast", "blb", "planthopper", "irrigation"],
+    "content": "Rice does not require continuous deep flooding after establishment; Alternate Wetting and Drying (AWD) keeps 2-5 cm standing water during active tillering and flowering while letting surface water subside briefly before re-irrigating, cutting irrigation water use by 20-30% and reducing Brown Planthopper (BPH) buildup. Avoid excessive Urea, which triggers Rice Blast and Bacterial Leaf Blight; split Nitrogen across basal, tillering, and panicle initiation.",
+    "source_name": "ICAR-NRRI",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "orchard-fruits-care",
+    "title": "Fruit Orchards: Mango, Banana, Papaya, Pomegranate & Citrus Basics",
+    "category": "fruits",
+    "keywords": ["fruit", "mango", "banana", "papaya", "pomegranate", "guava", "citrus", "grapes", "orchard"],
+    "content": "Perennial fruit orchards benefit strongly from drip irrigation combined with basin mulching to avoid sudden soil moisture swings (which cause fruit cracking in pomegranate and citrus). In mango, withhold irrigation 2-3 months prior to flowering to promote panicle emergence, then resume regular watering from fruit set to marble stage. In papaya and banana, raised-bed planting and clean drainage prevent fungal collar/root rots. Check MIDH (midh.gov.in) for horticulture planting material and polyhouse/cold-chain subsidies.",
+    "source_name": "ICAR-IIHR & MIDH",
+    "source_url": "https://midh.gov.in"
+  },
+  {
+    "id": "medicinal-garden-plants",
+    "title": "Medicinal & Kitchen Garden Plants: Tulsi, Aloe Vera, Curry Leaf, Mint",
+    "category": "plantation_medicinal",
+    "keywords": ["tulsi", "aloe vera", "ashwagandha", "mint", "pudina", "curry leaf", "garden", "medicinal"],
+    "content": "Medicinal and kitchen-garden plants thrive best with organic compost/vermicompost rather than synthetic chemical sprays. Aloe vera and Ashwagandha require well-drained sandy-loam soil and minimal watering to prevent root rot. Mint (Pudina) and Curry Leaf prefer moist, rich loamy soil with regular light harvests to encourage fresh shoots. Tulsi performs best in full sunlight and should be pinched just before flowering if vegetative leaf yield is desired, or harvested at early bloom for essential oil.",
+    "source_name": "ICAR-DMAPR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "potato-blight-earthing",
+    "title": "Potato Late Blight, Fertiliser & Earthing-Up Management",
+    "category": "vegetables",
+    "keywords": ["potato", "alu", "aloo", "late blight", "early blight", "earthing", "frost", "tuber"],
+    "content": "Potato (Solanum tuberosum) needs loose well-drained sandy-loam or alluvial soil. Plant disease-free certified seed tubers (25-35 g cut/whole treated cleanly before sowing) at 60x20 cm spacing. Earth up ridges cleanly at 25-30 days after planting alongside top-dressed Nitrogen so developing tubers stay covered and do not turn green. Watch closely during cool cloudy weather (10-20°C with high humidity/fog) for water-soaked dark blotches and white downy growth under leaves (Late Blight, Phytophthora infestans) — avoid heavy evening irrigation, remove blighted haulms cleanly, and consult your KVK promptly for CIBRC-registered preventive/curative options.",
+    "source_name": "ICAR-CPRI Shimla",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "onion-thrips-purple-blotch",
+    "title": "Onion Thrips, Purple Blotch & Storage Quality Management",
+    "category": "vegetables",
+    "keywords": ["onion", "kanda", "pyaj", "dungri", "thrips", "purple blotch", "bulb", "curing"],
+    "content": "For Onion cultivation, transplant 6-8 week healthy seedlings raised on solarized raised nursery beds. Thrips (causing silvery streaks and leaf twisting) and Purple Blotch (purplish concentric spots) are major constraints. Keep fields weed-free, install blue sticky traps, plant 2 border rows of maize as a barrier against wind-borne thrips, use drip or light frequent irrigation (avoiding waterlogging), and stop irrigation 10-15 days before neck-fall harvest so bulbs cure properly and store longer without fungal neck rot.",
+    "source_name": "ICAR-DOGR Pune",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "cotton-bollworm-sucking-ipm",
+    "title": "Cotton Sucking Pests (Whitefly/Jassids) & Pink Bollworm IPM",
+    "category": "cereals_pulses",
+    "keywords": ["cotton", "kapas", "narma", "bollworm", "pink bollworm", "whitefly", "jassid", "pheromone"],
+    "content": "For Cotton IPM: (1) Avoid excess early Urea, which causes lush vegetative growth attracting whiteflies, aphids, and jassids. (2) Grow refuge non-Bt border rows as recommended, keep bunds weed-free (Abutilon/Sida harbor whiteflies), and set yellow sticky traps for whiteflies and pheromone traps (Gossyplure) at 5/ha for Pink Bollworm monitoring from 45 days. (3) Collect and destroy rosette flowers and fallen squares. (4) Do not spray synthetic pyrethroids early in the season (triggers whitefly/mite resurgence); terminate the crop timely without ratooning.",
+    "source_name": "ICAR-CICR Nagpur",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "groundnut-tikka-gypsum",
+    "title": "Groundnut Tikka Leaf Spot & Pegging-Stage Calcium (Gypsum)",
+    "category": "cereals_pulses",
+    "keywords": ["groundnut", "peanut", "mungfali", "magfali", "tikka", "leaf spot", "gypsum", "collar rot"],
+    "content": "Groundnut pods fill well only when Calcium and Sulphur are available directly in the top 5-7 cm pegging soil zone. Apply well-powdered Gypsum (around 250-500 kg/ha depending on Soil Health Card status) in a band near the plant base at early flowering/pegging (30-35 DAS) followed by light earthing up. Treat seeds cleanly with Trichoderma viride or bio-inoculant (Rhizobium) against seed/collar rot. Monitor lower leaves for dark brown Tikka spots with yellow halos and consult your KVK before sprays.",
+    "source_name": "ICAR-DGR Junagadh",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "maize-fall-armyworm",
+    "title": "Maize Fall Armyworm (FAW) & Drainage Management",
+    "category": "cereals_pulses",
+    "keywords": ["maize", "corn", "makka", "fall armyworm", "faw", "whorl", "borer", "waterlogging"],
+    "content": "Maize is sensitive to waterlogging in the first 35 days; sow on ridges or ensure field drainage channels. Watch central leaf whorls weekly for shot-holes and sawdust-like frass from Fall Armyworm (Spodoptera frugiperda). Install FAW pheromone traps early, encourage natural predators, squeeze/hand-destroy small egg masses, apply neem/azadirachtin or dry sand+lime/ash mixtures in early mild whorls, and consult your KVK for stage-specific CIBRC-approved whorl sprays.",
+    "source_name": "ICAR-IIMR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "seed-selection-treatment",
+    "title": "Seed Selection, Germination Testing & Bio-Seed Treatment",
+    "category": "soil_health",
+    "keywords": ["seed", "sowing", "beej", "germination", "rhizobium", "trichoderma", "nursery"],
+    "content": "Good crop stand starts with certified or truth-labeled seed from SAU, KVK, NSC, or State Seed Corporations. Check expiry/lot tags and run a quick 100-seed wet-towel germination test before sowing. For pulses and oilseeds, inoculate seed with crop-specific Rhizobium culture and PSB under shade right before sowing. Where soil-borne damping-off or wilt history exists, use bio-agents like Trichoderma viride as per KVK/label instructions, keeping soil moist (not waterlogged) during germination.",
+    "source_name": "ICAR-IISS / SeedNet India",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "micro-irrigation-drip-pmksy",
+    "title": "Drip & Sprinkler Irrigation Efficiency & PMKSY Subsidy",
+    "category": "irrigation",
+    "keywords": ["drip", "sprinkler", "micro irrigation", "fertigation", "water saving", "pmksy", "subsidy"],
+    "content": "Drip irrigation delivers water slowly directly to the active root zone, saving 30-50% water vs flood irrigation, cutting weed growth between rows, and lowering foliar fungal disease pressure caused by wet leaves. Run sand/screen/disc filters clean weekly and flush laterals regularly. Under Pradhan Mantri Krishi Sinchayee Yojana (PMKSY — Per Drop More Crop, pmksy.gov.in), eligible small/marginal and other farmers can apply through State Agriculture/Horticulture portals for micro-irrigation support.",
+    "source_name": "PMKSY / ICAR-IIWM",
+    "source_url": "https://pmksy.gov.in"
+  },
+  {
+    "id": "heatwave-frost-weather-advisory",
+    "title": "Protecting Crops From Heatwaves, Dry Winds & Winter Frost",
+    "category": "weather",
+    "keywords": ["heatwave", "hot wind", "loo", "frost", "cold wave", "pala", "mulch", "weather"],
+    "content": "During sudden Rabi winter frost/cold-wave alerts (<4°C night temp in north/west India), give a light evening irrigation (moist soil releases latent heat overnight), use thatch/crop-residue covers on young vegetable nurseries, and grow windbreak rows on north-west boundaries. During pre-monsoon heatwaves (>40°C), apply straw/organic surface mulch to cool topsoil by 3-5°C, switch irrigation to evening/early morning, avoid noon spraying, and harvest ripe produce early morning.",
+    "source_name": "IMD Agromet / ICAR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "pulses-mustard-rabi-ipm",
+    "title": "Mustard Aphids & Chickpea/Pigeonpea Pod Borer Management",
+    "category": "pests",
+    "keywords": ["mustard", "sarson", "raydo", "aphid", "gram", "chana", "chickpea", "pod borer", "wilt"],
+    "content": "In Mustard, timely October sowing largely escapes severe Painted Bug and Mustard Aphid outbreaks during cloudy January weather; monitor tender twigs, clip early aphid-infested shoots manually, and avoid spraying during peak honeybee foraging (morning hours). In Chickpea (Chana) and Pigeonpea (Tur), place 15-20 T-shaped bird perches/ha plus Helicoverpa pheromone traps at 5/ha before flowering to check Gram Pod Borer early.",
+    "source_name": "ICAR-DRMR / ICAR-IIPR",
+    "source_url": "https://icar.org.in"
+  },
+  {
+    "id": "harvesting-postharvest-storage",
+    "title": "Optimal Harvesting Maturity & Safe Grain/Produce Storage",
+    "category": "cereals_pulses",
+    "keywords": ["harvest", "katai", "threshing", "storage", "moisture", "weevil", "drying"],
+    "content": "Harvest cereals at physiological maturity (grain moisture ~18-20%) and dry cleanly under sun or clean tarpaulins down to 10-12% grain moisture (12% for wheat/rice, 8-9% for oilseeds/pulses) before storage to prevent aflatoxin, mould, and stored-grain beetles. Harvest vegetables (tomato, okra, brinjal, chilli) in cool morning hours with stem stalks intact using clean crates, keep shaded out of direct sun, and strictly obey Pre-Harvest Interval waiting periods after any crop protection spray.",
+    "source_name": "ICAR-CIPHET Ludhiana",
+    "source_url": "https://icar.org.in"
+  }
+]

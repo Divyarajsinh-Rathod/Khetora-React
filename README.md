@@ -1,147 +1,128 @@
-# Khetora – Field Observation Records (React + Express + SQLite)
+# KHETORA AI — Intelligent Farming and Agricultural Assistance Platform
 
-Khetora is a simple smart-farming field observation application. This version keeps the existing React interface and replaces JSON Server with an Express.js backend and a local SQLite database, following the faculty's SQLite + Node server workflow.
+**KHETORA AI** upgrades the existing **Khetora – Smart Farming** codebase (React + Vite + Tailwind + Express + SQLite + Exercise 8 + HTML5 APIs + Legacy Reference) into a complete, multilingual, mobile-first, AI/ML agricultural platform built for Indian farmers.
 
-## Features
+---
 
-- **Create:** Save a field observation with farmer name, crop, soil condition, moisture, date and note.
-- **Read:** Load all saved field observations from SQLite.
-- **Update:** Edit an existing observation.
-- **Delete:** Delete an observation after confirmation.
-- **Search:** Filter observations by farmer, crop or note.
-- Input validation on the server before data is saved.
-- The database and table are created automatically when the backend starts.
+## Core Capabilities
 
-## Technology used
+### Preserved Existing Modules
+- **Editorial Overview & Farmer Stories:** Deep forest (`#17372d`), warm ivory (`#f6f3ec`), brushed brass (`#d8c39a`), and earthy brown (`#a77b4e`) aesthetic with Playfair Display + DM Sans + Noto Sans Indian scripts, plus `FarmMediaShowcase` (5 Pexels rice-field clips + Wikimedia birdsong ambience).
+- **Exercise 8 Field Journal (`Field Records`):** Full CRUD (`/api/items` and `/records` aliases) backed by SQLite (`server/khetora.db` `field_records` table), path & query filters, input validation, and `Cmd/Ctrl + Enter` submission.
+- **HTML5 Field Tools (`Field Tools`):** `localStorage` profile, drag-and-drop photo preview, dark-mode-aware Canvas moisture chart, Web Notifications test, and native HTML5 audio/video elements.
 
-- React and Vite – frontend
-- Node.js and Express.js – REST API backend
-- SQLite – local relational database (`server/khetora.db`)
-- `cors` – allows the local React app to call the backend
-- `sqlite3` – connects Node.js to SQLite
+### New AI/ML & Farmer Modules
+1. **Complete Multilingual Support (10 Languages, Default: English):**
+   - English, हिन्दी (Hindi), ગુજરાતી (Gujarati), ಕನ್ನಡ (Kannada), தமிழ் (Tamil), తెలుగు (Telugu), मराठी (Marathi), বাংলা (Bengali), മലയാളം (Malayalam), and ਪੰਜਾਬੀ (Punjabi).
+   - Header language selector switches navigation, forms, labels, weather, AI results, schemes, crop knowledge, notifications, and AI Assistant responses, persisted in `localStorage` (`khetoraLang`) and SQLite (`farmer_preferences`).
+2. **Live Government Agricultural Scheme Ticker (Left → Right) & Schemes Page:**
+   - Smooth continuous left-to-right marquee in the header linking directly to verified official `.gov.in` portals (`pmkisan.gov.in`, `pmfby.gov.in`, `soilhealth.dac.gov.in`, `pmksy.gov.in`, `enam.gov.in`, `jansamarth.in`, `pgsindia-ncof.gov.in`, `pmkusum.mnre.gov.in`, `midh.gov.in`, `rkvy.da.gov.in`) plus live PIB Agriculture RSS releases when reachable.
+3. **Module 1 — AI Crop, Plant & Disease Doctor:**
+   - **Upload (Gallery / Drag & Drop)** and **Direct Mobile Camera (`getUserMedia` + native phone camera fallback)** with preview, retake, and remove.
+   - OpenCV leaf segmentation & visual telemetry (foliage coverage, chlorophyll green %, chlorosis yellowing %, necrosis browning %, powdery %, rust %, lesion count, Laplacian sharpness check).
+   - Supports optional ONNX `MobileNetV2` weights (`ml/train_disease_mobilenetv2.py`) and Vision AI (`GEMINI_API_KEY` or `OPENAI_API_KEY`). Honest `Prototype OpenCV Visual Screening` mode whenever neither Vision API nor trained CNN weights are present—never fabricating diagnoses or pesticide dosages.
+4. **Module 2 — AI Smart Irrigation Advisor (Sensorless):**
+   - Integrates **Open-Meteo** weather, 7-day past rainfall, 48-hour forecast, `ET0`, and modelled root-zone soil moisture (`0–27 cm`) + **NASA POWER Agroclimatology (`GWETTOP`, `GWETROOT`)** + **NASA Earthdata CMR SMAP (`SPL4SMGP`)** metadata + `GradientBoostingClassifier` (`90.25%` held-out test accuracy on FAO-56 reference scenarios, plus empirical Odisha India sensor benchmark `97.37%` in `ml/models/irrigation_metrics.json`).
+   - Strictly separates physical sensor status (`Not connected`) from weather-model, satellite-assimilated, and ML predictions.
+5. **Module 3 — AI Crop Yield Prediction:**
+   - Trained on **226,709 cleaned Indian Ministry of Agriculture district-wise records (1997–2015)** (`ml/data/crop_production.csv`) with a strict temporal split (Train: `1997–2011`, Validation: `2012–2013`, Held-out Test: `2014–2015`, zero data leakage).
+   - Held-out test metrics (`RidgeRegression` selected on `tonnes/ha` RMSE): `MAE = 1.1974 t/ha`, `RMSE = 4.6485 t/ha`, `R² = 0.8742` (`log1p` `R² = 0.9291`).
+   - Enforces historical crop + state/district support coverage checks, outputs production & yield ranges (per acre & hectare), and estimates harvesting periods.
+6. **Module 4 — Khetora AI & Voice Farming Assistant:**
+   - Grounded TF-IDF RAG retrieval across verified ICAR / SAU / Government passages & 47 crop guides (`ml/rag_engine.py`).
+   - Conversational multilingual support via `GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, or local `OLLAMA_BASE_URL`, plus Web Speech API voice input & spoken TTS output in all 10 Indian languages.
+   - Honest RAG Knowledge Base fallback notice when no LLM API key is configured.
+7. **Advanced Weather Module & Farm Hub:**
+   - Current + 24h hourly + 7-day forecast, wind direction, cloud cover, past rainfall, `ET0`, modelled soil moisture, and weather-triggered farming advisories.
+   - **Personal Farm Dashboard**, **47-Plant Knowledge Centre** (cereals, pulses, oilseeds, vegetables, fruits, flowers, spices, medicinal & garden plants), **Smart Notifications**, **Farm Activity Calendar**, and **Agricultural Expense Tracker**.
 
-## Project structure
+---
 
-```text
-khetora-react/
-├── src/
-│   ├── components/
-│   │   ├── Field.jsx
-│   │   ├── RecordCard.jsx
-│   │   ├── RecordForm.jsx
-│   │   └── SearchBar.jsx
-│   ├── api.js
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── server/
-│   ├── server.js
-│   └── package.json
-├── index.html
-├── package.json
-└── README.md
-```
+## Requirements on macOS
 
-## How to run on macOS, Windows or Linux
+- **Node.js 20.17.0+** (verified on Node 26)
+- **Python 3.10+** (verified with Python 3.14 at `/usr/local/bin/python3`)
 
-You need Node.js and npm installed.
+---
 
-### 1. Install frontend dependencies
+## API Keys Configuration (`server/.env`)
 
-Open Terminal in the main `khetora-react` folder:
+Copy `server/.env.example` to `server/.env`:
 
 ```bash
-npm install
+cp server/.env.example server/.env
 ```
 
-### 2. Install backend dependencies
+| Variable | Required? | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | Optional (Recommended) | Enables conversational AI Assistant in all 10 languages & Vision Plant Disease Doctor |
+| `OPENAI_API_KEY` | Optional | Alternative Vision / Chat LLM provider |
+| `GROQ_API_KEY` | Optional | Alternative fast Chat LLM provider |
+| `OLLAMA_BASE_URL` | Optional | Local LLM server (e.g. `http://127.0.0.1:11434`) |
+| `NASA_EARTHDATA_TOKEN` | Optional | Authenticated direct NASA SMAP granule downloads (NASA POWER & CMR metadata work without a key) |
 
-Open a second terminal (or run these commands after the first installation):
+> **Works out-of-the-box without API keys:** Open-Meteo Weather, NASA POWER Soil Wetness, NASA SMAP CMR metadata, Smart Irrigation ML, Crop Yield ML, OpenCV Plant Screening, ICAR/KVK RAG Knowledge Search, Verified Govt Schemes, PIB RSS updates, and all SQLite Farm Hub modules.
 
+---
+
+## Exact Commands to Run on macOS
+
+### Option A — Three Separate Terminals (Recommended for Development)
+
+**Terminal 1 — Python ML Service (Port 8001):**
+```bash
+cd ml
+/usr/local/bin/python3 app.py
+```
+*(Or create a dedicated venv first: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python app.py`)*
+
+**Terminal 2 — Express + SQLite Backend (Port 3001):**
 ```bash
 cd server
 npm install
+npm start
 ```
 
-### 3. Start the SQLite backend
-
-From the `server` folder:
-
+**Terminal 3 — React + Vite Frontend (Port 5173):**
 ```bash
-node server.js
-```
-
-The server creates `khetora.db` and the `field_records` table automatically. On the first run, it inserts the three demonstration field observations from the previous Khetora `db.json` file. It does not insert them again on later runs, and it does not overwrite existing records.
-
-Expected terminal output:
-
-```text
-Connected to SQLite database.
-Sample Khetora field records added.
-Khetora API running on http://localhost:3001
-SQLite database file: .../server/khetora.db
-```
-
-Keep this terminal running.
-
-### 4. Start the React frontend
-
-Open a third terminal in the main `khetora-react` folder:
-
-```bash
+npm install
 npm run dev
 ```
+Open **<http://localhost:5173>** in your browser.
 
-Open the Vite URL shown in the terminal (normally http://localhost:5173).
-
-## API routes
-
-| Operation | Method | Endpoint | Purpose |
-|---|---|---|---|
-| Health check | GET | `/health` | Check the backend |
-| Read | GET | `/records` | Get all field records |
-| Create | POST | `/records` | Add a field record |
-| Update | PUT | `/records/:id` | Edit a field record |
-| Delete | DELETE | `/records/:id` | Delete a field record |
-
-The frontend search filters the records returned by `GET /records`.
-
-## Verify the backend
-
-Open these URLs while the backend is running:
-
-- http://localhost:3001/health
-- http://localhost:3001/records
-
-The first URL should return a health message. The second should return the field records as JSON.
-
-## Verify SQLite data
-
-Install DB Browser for SQLite if you want a graphical view. Open `server/khetora.db`, select the `field_records` table, and open **Browse Data**.
-
-You can also use the `sqlite3` command-line program if it is installed:
-
+### Option B — Single Launcher Script
 ```bash
-sqlite3 server/khetora.db
+chmod +x scripts/start-khetora.sh
+./scripts/start-khetora.sh
 ```
 
-Then run:
-
-```sql
-.tables
-SELECT * FROM field_records;
-.quit
+### Production Build & Verification Commands
+```bash
+npm run build
+npm run verify:i18n
+node scripts/test-integration.mjs
 ```
 
-## How CRUD works
+### Re-training ML Models
+```bash
+/usr/local/bin/python3 ml/train_yield_model.py
+/usr/local/bin/python3 ml/train_irrigation_model.py
+# Optional PyTorch MobileNetV2 ONNX training when PlantVillage images are placed in ml/data/plant_disease_dataset/:
+/usr/local/bin/python3 ml/train_disease_mobilenetv2.py --epochs 8
+```
 
-1. The React form collects the field observation.
-2. `src/api.js` sends an HTTP request to the Express API.
-3. `server/server.js` validates the values and runs a parameterised SQL query.
-4. SQLite stores the record in `server/khetora.db`.
-5. Express returns the saved or updated record to React.
-6. React refreshes the displayed record list.
+---
 
-## Important note about the faculty example
+## Feature Testing Checklist
 
-The faculty demonstration uses a student example with Name and Course fields. This project applies the same React → Express → SQLite architecture and CRUD operations to Khetora's existing farming records, so the existing farmer, crop, soil, moisture, date and field-note interface is retained.
+- [ ] Backend `/health` returns `200 OK` (`database: "SQLite"`) and Python ML `/health` returns `200 OK` (`mlOnline: true` on `/api/ai/status`)
+- [ ] Exercise 8 CRUD: Create, read, search, filter by crop/soil, edit, and delete field records in `Field Records`
+- [ ] Language selector switches entire UI (all pages, forms, buttons, errors, weather, schemes, AI results) across all 10 Indian languages and persists across page reloads
+- [ ] Scheme ticker scrolls smoothly **left to right**, pauses on hover, and opens verified `.gov.in` websites in a new tab
+- [ ] AI Disease Doctor: upload gallery photo, test drag-and-drop, open camera / phone picker fallback, preview, retake/remove, and verify OpenCV/AI report + SQLite history
+- [ ] Smart Irrigation Advisor: detect location or search town, pick crop/soil/stage, verify Open-Meteo + NASA POWER + ML priority and explicit `Physical Sensor: Not connected` differentiation
+- [ ] Crop Yield Prediction: test supported crop+district (`Wheat` in `Anand, Gujarat`) and unsupported combination (`Apple` in `Anand, Gujarat`) to confirm coverage guard + metrics display
+- [ ] AI & Voice Assistant: test example chips, voice microphone input, spoken answer TTS, and RAG sources
+- [ ] Weather Desk: verify current weather, 24h hourly strip, 7-day forecast, modelled soil moisture card, and farming advisories
+- [ ] Farm Hub: test Farm Dashboard profile save, 47-plant Knowledge Centre filter, Activity Calendar, Expense Tracker, Smart Notifications, and HTML5 Field Tools
+- [ ] Mobile Responsiveness: inspect at `320px`, `360px`, `375px`, `390px`, `414px`, `768px`, `1024px`, and `1440px` with zero horizontal scrolling

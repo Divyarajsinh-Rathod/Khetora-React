@@ -1,0 +1,131 @@
+{
+  "dataset": "India District-Wise Crop Production Statistics (1997-2015)",
+  "rows_total_raw": 246091,
+  "rows_cleaned": 226709,
+  "temporal_split": {
+    "train_years": "1997-2011",
+    "train_rows": 190482,
+    "validation_years": "2012-2013",
+    "validation_rows": 25453,
+    "test_years": "2014-2015",
+    "test_rows": 10774
+  },
+  "validation_comparison": {
+    "RidgeRegression": {
+      "tonnes_per_ha": {
+        "mae": 1.1727,
+        "rmse": 4.3254,
+        "r2": 0.8883
+      },
+      "log_yield": {
+        "mae": 0.1507,
+        "rmse": 0.248,
+        "r2": 0.9284
+      }
+    },
+    "RandomForestRegressor": {
+      "tonnes_per_ha": {
+        "mae": 1.1452,
+        "rmse": 4.3978,
+        "r2": 0.8846
+      },
+      "log_yield": {
+        "mae": 0.1425,
+        "rmse": 0.2438,
+        "r2": 0.9308
+      }
+    },
+    "HistGradientBoostingRegressor": {
+      "tonnes_per_ha": {
+        "mae": 1.1773,
+        "rmse": 4.4389,
+        "r2": 0.8824
+      },
+      "log_yield": {
+        "mae": 0.1456,
+        "rmse": 0.2459,
+        "r2": 0.9296
+      }
+    }
+  },
+  "selected_model": "RidgeRegression",
+  "held_out_test_metrics": {
+    "tonnes_per_ha": {
+      "mae": 1.1974,
+      "rmse": 4.6485,
+      "r2": 0.8742
+    },
+    "log_yield": {
+      "mae": 0.1526,
+      "rmse": 0.25,
+      "r2": 0.9291
+    },
+    "per_major_crop": {
+      "Rice": {
+        "n_test": 845,
+        "mae": 0.4443,
+        "rmse": 0.5953,
+        "r2": 0.5175
+      },
+      "Wheat": {
+        "n_test": 337,
+        "mae": 0.505,
+        "rmse": 0.6652,
+        "r2": 0.4245
+      },
+      "Maize": {
+        "n_test": 804,
+        "mae": 0.6445,
+        "rmse": 0.9694,
+        "r2": 0.4593
+      },
+      "Groundnut": {
+        "n_test": 419,
+        "mae": 0.2756,
+        "rmse": 0.3924,
+        "r2": 0.5585
+      },
+      "Sugarcane": {
+        "n_test": 374,
+        "mae": 11.1264,
+        "rmse": 18.7705,
+        "r2": 0.5801
+      },
+      "Cotton": {
+        "n_test": 162,
+        "mae": 0.4774,
+        "rmse": 0.701,
+        "r2": 0.6035
+      },
+      "Potato": {
+        "n_test": 355,
+        "mae": 2.5753,
+        "rmse": 3.6517,
+        "r2": 0.7526
+      },
+      "Onion": {
+        "n_test": 318,
+        "mae": 2.1654,
+        "rmse": 2.8461,
+        "r2": 0.772
+      },
+      "Chilli": {
+        "n_test": 280,
+        "mae": 0.5649,
+        "rmse": 0.9733,
+        "r2": 0.4895
+      },
+      "Soybean": {
+        "n_test": 131,
+        "mae": 0.3438,
+        "rmse": 0.4603,
+        "r2": -0.2051
+      }
+    }
+  },
+  "limitations": [
+    "Historical district production records span 1997-2015 and exclude weather anomalies of the current season.",
+    "Predictions represent historical yield ranges (P25-P75 + regression estimate) rather than guaranteed farm output.",
+    "Only crop-state/district combinations with historical support (n >= 2 district or n >= 3 state) are predicted."
+  ]
+}
