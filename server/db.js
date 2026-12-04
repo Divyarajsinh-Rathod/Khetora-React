@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const databasePath = path.join(here, "khetora.db");
+export const databasePath =
+  process.env.DB_PATH || path.join(here, "khetora.db");
 
 const sqlite = sqlite3.verbose();
 export const db = new sqlite.Database(databasePath, (error) => {
